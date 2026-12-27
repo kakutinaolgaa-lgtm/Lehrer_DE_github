@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 Lektion Template — Wörter B2 nach Themen</title>
+<style>
+  :root { --bg:#f4f6fb;--card-bg:#ffffff;--text:#1e2433;--text-muted:#5a647a;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:#eff6ff;--border:#e2e8f0;--learned-bg:#f0fdf4;--learned-border:#86efac;--fav-color:#f59e0b;--syn-bg:#f8fafc;--syn-border:#cbd5e1;--shadow:0 2px 8px rgba(15,23,42,0.06); }
+  body.dark { --bg:#0f172a;--card-bg:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;--accent:#3b82f6;--accent-hover:#60a5fa;--accent-soft:#1e3a8a;--border:#334155;--learned-bg:#064e3b;--learned-border:#059669;--syn-bg:#0f172a;--syn-border:#334155;--shadow:0 2px 10px rgba(0,0,0,0.35); }
+  *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;transition:background .2s,color .2s;}
+  .container{max-width:900px;margin:0 auto;padding:20px 16px 60px;} header{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);margin-bottom:20px;}
+  .header-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;} .video-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px;}
+  h1{margin:6px 0 12px;font-size:1.5rem;line-height:1.3;} .video-link{display:inline-flex;align-items:center;gap:8px;background:#dc2626;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:10px;}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px;flex-wrap:wrap;} .tab-btn{border:1px solid var(--border);background:var(--card-bg);color:var(--text);padding:10px 18px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;}
+  .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);} .controls-bar{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;}
+  .controls-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;} .stats{font-size:.9rem;color:var(--text-muted);font-weight:500;} .btn-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .btn{border:1px solid var(--border);background:var(--card-bg);color:var(--text);padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+  .btn:hover{border-color:var(--accent);color:var(--accent);} .btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .search-input{width:100%;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.92rem;outline:none;} .search-input:focus{border-color:var(--accent);}
+  .category-section{margin-bottom:28px;} .category-title{font-size:1.15rem;font-weight:700;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent);display:inline-block;}
+  .cards-grid{display:grid;grid-template-columns:1fr;gap:14px;} .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;}
+  .card.closed{cursor:pointer;} .card.learned{background:var(--learned-bg);border-color:var(--learned-border);} .card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;} .card:not(.closed) .card-header{cursor:pointer;}
+  .ru-word{font-weight:700;font-size:1.05rem;color:var(--text);} .card-actions{display:flex;gap:6px;flex-shrink:0;}
+  .icon-btn{border:1px solid var(--border);background:transparent;color:var(--text-muted);width:30px;height:30px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent);} .icon-btn.fav.active{color:var(--fav-color);border-color:var(--fav-color);} .icon-btn.check.active{background:#16a34a;color:#fff;border-color:#16a34a;}
+  .reveal-hint{align-self:flex-start;font-size:.85rem;color:var(--accent);cursor:pointer;padding:2px 0;user-select:none;} .reveal-hint:hover{text-decoration:underline;}
+  .de-content{border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;} .de-main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .de-word{font-size:1.05rem;font-weight:700;color:var(--accent);} .speak-btn,.speak-btn-sm{border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:0;width:34px;height:30px;font-size:.82rem;font-weight:600;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;margin-left:auto;} .speak-btn:hover,.speak-btn-sm:hover{background:var(--accent);color:#fff;}
+  .example-box{font-size:.92rem;color:var(--text);background:var(--bg);padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .synonyms-block{margin-top:4px;background:var(--syn-bg);border:1px solid var(--syn-border);border-radius:10px;padding:10px 12px;font-size:.88rem;} .synonyms-title{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);margin-bottom:6px;}
+  .syn-item{padding-top:6px;margin-top:6px;border-top:1px solid var(--border);} .syn-item:first-of-type{padding-top:0;margin-top:0;border-top:none;} .syn-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;color:var(--text);}
+  .syn-diff{color:var(--text-muted);font-size:.84rem;margin:2px 0 4px;} .syn-ex{font-style:italic;color:var(--text);font-size:.85rem;} .hide-link{align-self:flex-start;background:none;border:none;color:var(--text-muted);font-size:.8rem;cursor:pointer;padding:0;text-decoration:underline;}
+  .analysis-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--text-muted);font-size:.78rem;font-weight:500;cursor:pointer;padding:2px 0;margin-top:0;}
+  .analysis-btn:hover{color:var(--accent);text-decoration:underline;}
+  .analysis-btn .chev{font-size:.7rem;opacity:.7;}
+  .analysis-btn-sm{display:inline-flex;align-items:center;gap:4px;background:none;border:none;color:var(--text-muted);font-size:.76rem;cursor:pointer;padding:2px 0;margin-top:4px;}
+  .analysis-btn-sm:hover{color:var(--accent);text-decoration:underline;}
+  .analysis-block{margin-top:4px;background:var(--syn-bg);border:1px solid var(--syn-border);border-radius:10px;padding:10px 12px;font-size:.88rem;display:flex;flex-direction:column;gap:8px;}
+  .analysis-label{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);margin-bottom:4px;}
+  .analysis-translation{color:var(--text);line-height:1.55;}
+  .analysis-list{margin:0;padding-left:18px;}
+  .analysis-list li{margin:4px 0;color:var(--text);}
+  .analysis-word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .analysis-word{font-weight:600;color:var(--accent);}
+  
+  .syn-ex-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .analysis-level{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle;}
+  .analysis-note{color:var(--text-muted);font-size:.84rem;margin-top:2px;}
+  .analysis-grammar{padding-top:6px;border-top:1px dashed var(--border);}
+  .analysis-grammar+.analysis-grammar{margin-top:6px;}
+  .analysis-grammar-title{font-weight:700;color:var(--text);}
+  .analysis-ref{color:var(--text-muted);font-size:.8rem;margin-top:2px;}
+  .paragraph-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);} .para-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;} .para-grid.single{grid-template-columns:1fr;}
+  @media (max-width:720px){.para-grid{grid-template-columns:1fr;}} .para-de{font-size:1rem;line-height:1.65;} .para-ru{font-size:.96rem;line-height:1.65;color:var(--text-muted);border-left:2px solid var(--border);padding-left:14px;} .para-grid.single .para-ru{border-left:none;padding-left:0;}
+  .para-toolbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px;} .para-toolbar .speak-btn,.para-toolbar .speak-btn-sm{width:auto;padding:4px 9px;margin-left:0;} .text-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,42%);gap:16px;align-items:start;}
+  .text-layout.video-hidden{grid-template-columns:1fr;}
+  .text-main{min-width:0;}
+  .hidden{display:none !important;}
+
+  .sel-translate{position:absolute;z-index:50;display:none;max-width:min(420px,calc(100vw - 24px));background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px;gap:8px;}
+  .sel-translate.show{display:flex;flex-direction:column;}
+  .sel-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .sel-btn{border:1px solid var(--border);background:var(--card-bg);color:var(--text);padding:6px 12px;border-radius:8px;font-size:.85rem;cursor:pointer;}
+  .sel-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .sel-btn.primary{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600;}
+  .sel-btn.primary:hover{border-color:var(--accent);}
+  .sel-link{font-size:.82rem;color:var(--text-muted);text-decoration:none;padding:6px 4px;}
+  .sel-link:hover{color:var(--accent);text-decoration:underline;}
+  .sel-result{font-size:.86rem;line-height:1.5;color:var(--text);white-space:pre-wrap;border-top:1px dashed var(--border);padding-top:8px;display:none;}
+  .sel-result.show{display:block;}
+  .sel-result.muted{color:var(--text-muted);}
+  .sel-close{margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px;}
+  .sel-close:hover{color:var(--text);}
+
+  .tts-highlight{background:rgba(37,99,235,.22);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(37,99,235,.18);}
+  body.dark .tts-highlight{background:rgba(96,165,250,.28);box-shadow:inset 0 0 0 1px rgba(96,165,250,.22);}
+
+  .export-btn{background:transparent;border:1px solid transparent;color:var(--text-muted);font-size:.78rem;padding:4px 8px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .export-btn:hover{color:var(--accent);background:var(--accent-soft);border-color:transparent;}
+  .export-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .phrase-card{margin-bottom:12px;}
+  .phrase-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
+  .phrase-source{display:inline-flex;align-items:center;font-size:.75rem;font-weight:600;color:var(--text-muted);background:var(--syn-bg);border:1px solid var(--border);border-radius:999px;padding:3px 10px;}
+  .phrase-source-extra{color:var(--accent);background:var(--accent-soft);}
+  .phrase-head-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+  .phrase-de{font-size:1.08rem;font-weight:600;line-height:1.55;}
+  .phrase-ru{margin-top:8px;color:var(--text-muted);line-height:1.55;border-left:2px solid var(--border);padding-left:12px;}
+  .phrase-card.phrase-learned{background:var(--learned-bg);border-color:var(--learned-border);}
+  .phrase-card .analysis-btn-sm{display:flex;width:fit-content;margin-top:6px;}
+  .phrase-hint{font-size:.82rem;color:var(--text-muted);margin-top:10px;}
+  .phrase-variants{margin-top:10px;border-left:2px solid var(--accent);padding-left:12px;}
+  .phrase-variants-title{font-size:.78rem;font-weight:600;color:var(--text-muted);margin-bottom:4px;}
+  .phrase-variant{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:.98rem;line-height:1.5;}
+  .phrase-variant-text{flex:1;}
+  .exam-word-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+  .exam-open-link{display:inline-flex;align-items:center;gap:4px;background:none;border:none;color:var(--accent);font-size:.8rem;font-weight:600;cursor:pointer;padding:2px 0;margin-top:2px;}
+  .exam-open-link:hover{text-decoration:underline;}
+  .structure-block{margin-top:10px;border:1px dashed var(--syn-border);background:var(--syn-bg);border-radius:10px;padding:10px 12px;}
+  .exam-format{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--border);border-radius:999px;padding:3px 10px;margin-bottom:6px;}
+  .exam-card h3{margin:4px 0 8px;font-size:1.08rem;line-height:1.35;}
+  .exam-card li{line-height:1.5;}
+  .exam-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;}
+  .exam-card-head:hover h3{color:var(--accent);}
+  .exam-chev{font-size:1rem;color:var(--text-muted);flex-shrink:0;padding-top:2px;user-select:none;}
+  .exam-card.exam-closed h3{margin-bottom:0;}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%A9%F0%9F%87%AA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="container">
+  <header>
+      <div class="header-top">
+    <div class="video-badge" id="badgeText"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-left:auto;">
+      <button class="btn" id="langToggle" type="button" title="Auf Russisch umschalten" style="padding:6px 10px;font-size:.78rem;min-width:auto;">RU</button>
+      <button class="btn" id="themeToggle">🌙 Dunkles Design</button>
+    </div>
+  </div>
+    <h1 id="pageTitle"></h1>
+    <a class="video-link hidden" id="videoLink" href="#" target="_blank" rel="noopener">▶ Video auf YouTube ansehen</a>
+  </header>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="vocab">🗂 Wörter (<span id="totalCountBadge">0</span>)</button>
+    <button class="tab-btn" id="textTabBtn" data-tab="text">📖 Text und Übersetzung</button>
+    <button class="tab-btn" id="phrasesTabBtn" data-tab="phrases">💬 Sätze</button>
+    <button class="tab-btn" id="examTabBtn" data-tab="exam">🎓 Goethe-Prüfung</button>
+  </div>
+  <section id="vocabSection">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="stats" id="statsText">Gelernt: 0 von 0 • Favoriten: 0</div>
+          <button id="exportWordsBtn" type="button" class="export-btn" title="Wörter der Lektion für Anki oder Quizlet exportieren (TSV/CSV)" aria-label="Wörter exportieren">↓ Export</button>
+        </div>
+        <div class="btn-group speed-control">
+          <span style="font-size:0.82rem;color:var(--text-muted);">Tempo:</span>
+          <input type="range" class="speed-range" min="0.5" max="1.5" step="0.05" value="1">
+          <span class="speed-value" style="font-size:0.82rem;color:var(--text);min-width:42px;font-variant-numeric:tabular-nums;">1.00×</span>
+          <button class="speed-reset" type="button" title="Auf 1.0× zurücksetzen" style="background:none;border:none;color:var(--text-muted);font-size:0.78rem;cursor:pointer;padding:2px 0;text-decoration:underline;">Reset</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn vocab-mode-btn" data-vmode="de">Nur Deutsch</button>
+          <button class="btn vocab-mode-btn active" data-vmode="both">DE + RU</button>
+          <button class="btn vocab-mode-btn" data-vmode="ru">Nur Russisch</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn" id="openAllBtn">Alle aufklappen</button>
+          <button class="btn" id="closeAllBtn">Alle zuklappen</button>
+          <button class="btn" id="shuffleBtn">🔀 Mischen</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="favFilterBtn">⭐ Nur Favoriten (<span id="favCountBadge">0</span>)</button>
+          <button class="btn" id="hideLearnedBtn">Gelernte ausblenden</button>
+        </div>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="Suche auf Deutsch oder Russisch...">
+    </div>
+    <div id="vocabContainer"></div>
+  </section>
+  <section id="textSection" class="hidden">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn text-mode-btn active" data-mode="both">◫ DE | RU</button>
+          <button class="btn text-mode-btn" data-mode="both-ru-de">◫ RU | DE</button>
+          <button class="btn text-mode-btn" data-mode="de">🇩🇪 Nur Deutsch</button>
+          <button class="btn text-mode-btn" data-mode="ru">🇷🇺 Nur Russisch</button>
+        </div>
+        <div class="btn-group speed-control">
+          <span style="font-size:0.82rem;color:var(--text-muted);">Tempo:</span>
+          <input type="range" class="speed-range" min="0.5" max="1.5" step="0.05" value="1">
+          <span class="speed-value" style="font-size:0.82rem;color:var(--text);min-width:42px;font-variant-numeric:tabular-nums;">1.00×</span>
+          <button class="speed-reset" type="button" title="Auf 1.0× zurücksetzen" style="background:none;border:none;color:var(--text-muted);font-size:0.78rem;cursor:pointer;padding:2px 0;text-decoration:underline;">Reset</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn" id="speakAllTextBtn" type="button" title="Den gesamten deutschen Text vorlesen">🔊 Ganzer Text</button>
+          <button class="btn pause-speech-btn" id="pauseSpeechBtn" type="button" title="Vorlesen pausieren">⏸ Pause</button>
+          <button class="btn" id="stopSpeechBtn" type="button" title="Vorlesen stoppen">⏹ Stopp</button>
+        </div>
+      </div>
+    </div>
+    <div id="textContainer"></div>
+  </section>
+  <section id="phrasesSection" class="hidden">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn phrase-mode-btn active" data-phrase-mode="de" type="button">🇩🇪 Nur Deutsch</button>
+          <button class="btn phrase-mode-btn" data-phrase-mode="both" type="button">🇩🇪🇷🇺 Deutsch + Übersetzung und Analyse</button>
+          <button class="btn phrase-mode-btn" data-phrase-mode="ru" type="button">🇷🇺 Zuerst Russisch</button>
+        </div>
+        <div class="btn-group speed-control">
+          <span style="font-size:0.82rem;color:var(--text-muted);">Tempo:</span>
+          <input type="range" class="speed-range" min="0.5" max="1.5" step="0.05" value="1">
+          <span class="speed-value" style="font-size:0.82rem;color:var(--text);min-width:42px;font-variant-numeric:tabular-nums;">1.00×</span>
+          <button class="speed-reset" type="button" title="Auf 1.0× zurücksetzen" style="background:none;border:none;color:var(--text-muted);font-size:0.78rem;cursor:pointer;padding:2px 0;text-decoration:underline;">Reset</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn phrase-source-btn active" data-phrase-source="all" type="button">Alle Sätze</button>
+          <button class="btn phrase-source-btn" data-phrase-source="text" type="button">Aus dem Text</button>
+          <button class="btn phrase-source-btn" data-phrase-source="cards" type="button">Aus Kartenbeispielen</button>
+          <button class="btn phrase-source-btn" id="phraseExtraBtn" data-phrase-source="extra" type="button">✨ Neue Sätze</button>
+        </div>
+        <span class="stats" id="phraseStats"></span>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn" id="phraseExpandAllBtn" type="button">Alle aufklappen</button>
+          <button class="btn" id="phraseCollapseAllBtn" type="button">Alle zuklappen</button>
+          <button class="btn" id="phraseShuffleBtn" type="button">🔀 Mischen</button>
+          <button class="btn" id="phraseHideLearnedBtn" type="button">Gelernte ausblenden</button>
+          <button class="btn" id="phraseFavOnlyBtn" type="button">⭐ Nur Favoriten</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="phrasesSpeakAllBtn" type="button" title="Sichtbare deutsche Sätze der Reihe nach vorlesen">🔊 Alle Sätze</button>
+          <button class="btn pause-speech-btn" id="phrasesPauseBtn" type="button" title="Vorlesen pausieren">⏸ Pause</button>
+          <button class="btn" id="phrasesStopBtn" type="button" title="Vorlesen stoppen">⏹ Stopp</button>
+        </div>
+      </div>
+    </div>
+    <div id="phraseContainer"></div>
+  </section>
+  <section id="examSection" class="hidden">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="btn-group">
+          <span style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;">Themen für den mündlichen Goethe-Teil: Präsentation (🎤) und Diskussion mit Partner/in (🎙). Zu jedem Thema: Schlüsselideen und Wörter des Lektionsniveaus für die Prüfung.</span>
+          <button class="btn" id="examExpandAllBtn" type="button">Alle aufklappen</button>
+          <button class="btn" id="examCollapseAllBtn" type="button">Alle zuklappen</button>
+          <button class="btn exam-mode-btn active" data-emode="both" type="button">DE + RU</button>
+          <button class="btn exam-mode-btn" data-emode="de" type="button">Nur Deutsch</button>
+        </div>
+      </div>
+    </div>
+    <div id="examContainer"></div>
+  </section>
+</div>
+
+<div id="selTranslate" class="sel-translate" aria-hidden="true">
+  <div class="sel-actions">
+    <button class="sel-btn primary" id="selSpeakBtn" type="button" title="Markierten Text vorlesen">🔊 Vorlesen</button>
+    <a class="sel-link" id="selDeepL" href="#" target="_blank" rel="noopener">DeepL</a>
+    <a class="sel-link" id="selGoogle" href="#" target="_blank" rel="noopener">Google</a>
+    <button class="sel-btn" id="selCopyBtn" type="button">Kopieren</button>
+    <button class="sel-close" id="selCloseBtn" type="button" title="Schließen">×</button>
+  </div>
+  <div id="selResult" class="sel-result muted"></div>
+</div>
+
+<div id="exportPanel" class="sel-translate" style="position:fixed;right:16px;bottom:16px;top:auto;left:auto;max-width:320px;display:none;z-index:60;">
+  <div class="sel-actions" style="justify-content:space-between;">
+    <span style="font-size:.8rem;font-weight:600;color:var(--text);">Wörter exportieren</span>
+    <button class="sel-close" id="exportCloseBtn" type="button" title="Schließen">×</button>
+  </div>
+  <div id="exportHint" style="font-size:.76rem;color:var(--text-muted);line-height:1.45;">Laden Sie die Wörter der Lektion herunter oder kopieren Sie sie für den Import in Anki/Quizlet. Format: Deutsch → Russisch (TSV/CSV), geeignet zum Wiederholen in der App.</div>
+  <div class="sel-actions">
+    <button class="sel-btn primary" id="exportCopyTsvBtn" type="button">📋 TSV kopieren</button>
+    <button class="sel-btn" id="exportTsvBtn" type="button">⬇ TSV</button>
+    <button class="sel-btn" id="exportCsvBtn" type="button">⬇ CSV</button>
+  </div>
+  <div id="exportStatus" class="sel-result muted" style="display:none;"></div>
+</div>
+<script>
+﻿
+const CONFIG = {
+  "pageTitle": "Видео №2: Was ist Architektur? — Словарь и текст",
+  "badge": "Видео №2 из плейлиста",
+  "youtubeUrl": "https://www.youtube.com/watch?v=Zqer6nbgWpw&list=PL6QrD7_cU23n9zCj9FVIvgM2JU1CtriaX&index=2",
+  "storagePrefix": "de_video2_was_ist_architektur"
+};
+
+const DATA = [
+  {
+    "category": "1. Struktur und Komponenten",
+    "items": [
+      {
+        "ru": "структура",
+        "de": "die Struktur, -en",
+        "speak": "die Struktur",
+        "ex": "Architektur ist die Frage nach einer sauberen Struktur von Code.",
+        "synonyms": [
+          {
+            "de": "der Aufbau (Sg.)",
+            "speak": "der Aufbau",
+            "diff": "Чаще о строении/компоновке системы.",
+            "ex": "Der Aufbau der Software muss klar sein.",
+            "analysis": {
+              "translation": "Строение программного обеспечения должно быть понятным.",
+              "words": [
+                {
+                  "de": "klar",
+                  "level": "A2",
+                  "note": "ясный, понятный"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Архитектура — это вопрос о чистой структуре кода.",
+          "words": [
+            {
+              "de": "sauber",
+              "level": "B1",
+              "note": "чистый, аккуратный"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Genitiv/Präposition von",
+              "rule": "eine Struktur von Code — отношение принадлежности.",
+              "ref": "B2: Nominalgruppen"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "структурировать",
+        "de": "strukturieren",
+        "speak": "strukturieren",
+        "ex": "Bei Architektur geht es darum, wie ich Code strukturiere.",
+        "synonyms": [
+          {
+            "de": "ordnen",
+            "speak": "ordnen",
+            "diff": "Более общее «упорядочивать».",
+            "ex": "Man sollte den Code gut ordnen.",
+            "analysis": {
+              "translation": "Код следует хорошо упорядочивать.",
+              "words": [
+                {
+                  "de": "ordnen (+ Akk.)",
+                  "level": "B2",
+                  "note": "упорядочивать"
+                }
+              ],
+              "grammar": [
+                {
+                  "title": "sollen + Infinitiv",
+                  "rule": "sollte ... ordnen.",
+                  "ref": "A2: Modalverben"
+                }
+              ]
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "В архитектуре речь идёт о том, как я структурирую код.",
+          "words": [
+            {
+              "de": "es geht um + Akk.",
+              "level": "B1",
+              "note": "речь идёт о"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "es geht darum, wie ...",
+              "rule": "вопрос о том, как ...",
+              "ref": "B1: indirekte Fragen"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "единица",
+        "de": "die Einheit, -en",
+        "speak": "die Einheit",
+        "ex": "Man zerlegt Code in kleinere Einheiten.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Код разбивают на более мелкие единицы.",
+          "words": [
+            {
+              "de": "zerlegen (in + Akk.)",
+              "level": "B2",
+              "note": "разбивать на"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "in + Akk.",
+              "rule": "zerlegen in + Akk. — результат деления.",
+              "ref": "B1: Präpositionen"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "разбивать на части",
+        "de": "zerlegen (in + Akk.)",
+        "speak": "zerlegen",
+        "ex": "Wir zerlegen die Anwendung in kleinere Komponenten.",
+        "synonyms": [
+          {
+            "de": "aufteilen (in + Akk.)",
+            "speak": "aufteilen",
+            "diff": "Очень частотный синоним в IT.",
+            "ex": "Wir teilen das System in Module auf.",
+            "analysis": {
+              "translation": "Мы делим систему на модули.",
+              "words": [
+                {
+                  "de": "aufteilen (teilt auf, teilte auf, hat aufgeteilt)",
+                  "level": "B2",
+                  "note": "разделять"
+                }
+              ],
+              "grammar": [
+                {
+                  "title": "Trennbares Verb",
+                  "rule": "aufteilen → teilen ... auf.",
+                  "ref": "A2: trennbare Verben"
+                }
+              ]
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Мы разбиваем приложение на более мелкие компоненты.",
+          "words": [
+            {
+              "de": "die Anwendung, -en",
+              "level": "B1",
+              "note": "приложение"
+            },
+            {
+              "de": "die Komponente, -n",
+              "level": "B2",
+              "note": "компонент"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "компонент",
+        "de": "die Komponente, -n",
+        "speak": "die Komponente",
+        "ex": "Die Komponenten kann man später wieder kombinieren.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Компоненты можно позже снова комбинировать.",
+          "words": [
+            {
+              "de": "kombinieren (+ Akk.)",
+              "level": "B2",
+              "note": "комбинировать"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "können + Infinitiv",
+              "rule": "kann man ... kombinieren.",
+              "ref": "A2: Modalverben"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "комбинировать",
+        "de": "kombinieren",
+        "speak": "kombinieren",
+        "ex": "Man kann diese Komponenten kombinieren und orchestrieren.",
+        "synonyms": [
+          {
+            "de": "zusammenfügen",
+            "speak": "zusammenfügen",
+            "diff": "Подчёркивает сборку частей в единое целое.",
+            "ex": "Wir fügen die Teile wieder zusammen.",
+            "analysis": {
+              "translation": "Мы снова соединяем части воедино.",
+              "words": [
+                {
+                  "de": "zusammenfügen",
+                  "level": "B2",
+                  "note": "соединять, собирать"
+                }
+              ],
+              "grammar": [
+                {
+                  "title": "Trennbares Verb",
+                  "rule": "zusammenfügen → fügen ... zusammen.",
+                  "ref": "A2: trennbare Verben"
+                }
+              ]
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Эти компоненты можно комбинировать и оркестрировать.",
+          "words": [
+            {
+              "de": "orchestrieren (+ Akk.)",
+              "level": "B2",
+              "note": "оркестрировать"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "оркестрировать, координировать",
+        "de": "orchestrieren",
+        "speak": "orchestrieren",
+        "ex": "Die Komponenten müssen sauber orchestriert werden.",
+        "synonyms": [
+          {
+            "de": "koordinieren",
+            "speak": "koordinieren",
+            "diff": "Более общий и нейтральный глагол.",
+            "ex": "Die Teams müssen ihre Arbeit koordinieren.",
+            "analysis": {
+              "translation": "Командам нужно координировать свою работу.",
+              "words": [
+                {
+                  "de": "koordinieren (+ Akk.)",
+                  "level": "B2",
+                  "note": "координировать"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Компоненты должны быть грамотно скоординированы.",
+          "words": [
+            {
+              "de": "sauber",
+              "level": "B1",
+              "note": "аккуратный, чистый"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Passiv mit Modalverb",
+              "rule": "müssen ... orchestriert werden.",
+              "ref": "B2: Passiv mit Modalverben"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "category": "2. Architekturansätze",
+    "items": [
+      {
+        "ru": "паттерн, шаблон",
+        "de": "das Pattern, -s",
+        "speak": "das Pattern",
+        "ex": "Wir schauen uns verschiedene Architektur-Patterns an.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Мы рассматриваем различные архитектурные паттерны.",
+          "words": [
+            {
+              "de": "sich anschauen (+ Akk.)",
+              "level": "B1",
+              "note": "рассматривать"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Trennbares Verb",
+              "rule": "anschauen → schauen ... an.",
+              "ref": "A2: trennbare Verben"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "распределённый",
+        "de": "verteilt",
+        "speak": "verteilt",
+        "ex": "Wir beschäftigen uns viel mit verteilter Architektur.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Мы много занимаемся распределённой архитектурой.",
+          "words": [
+            {
+              "de": "sich beschäftigen mit + Dat.",
+              "level": "B2",
+              "note": "заниматься чем-либо"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "разумный, здравый",
+        "de": "vernünftig",
+        "speak": "vernünftig",
+        "ex": "Wir brauchen eine vernünftige Struktur.",
+        "synonyms": [
+          {
+            "de": "sinnvoll",
+            "speak": "sinnvoll",
+            "diff": "Означает «имеющий смысл», целесообразный.",
+            "ex": "Eine sinnvolle Struktur spart Zeit.",
+            "analysis": {
+              "translation": "Осмысленная структура экономит время.",
+              "words": [
+                {
+                  "de": "sinnvoll",
+                  "level": "B1",
+                  "note": "целесообразный"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Нам нужна разумная структура.",
+          "words": [
+            {
+              "de": "brauchen (+ Akk.)",
+              "level": "A2",
+              "note": "нуждаться"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "чистый, аккуратный (о коде)",
+        "de": "sauber",
+        "speak": "sauber",
+        "ex": "Das Ziel ist sauberer Code.",
+        "synonyms": [
+          {
+            "de": "klar strukturiert",
+            "speak": "klar strukturiert",
+            "diff": "Про структуру/код: понятно и ясно организованный.",
+            "ex": "Der Code sollte klar strukturiert sein.",
+            "analysis": {
+              "translation": "Код должен быть ясно структурирован.",
+              "words": [
+                {
+                  "de": "klar",
+                  "level": "A2",
+                  "note": "ясный"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Цель — чистый код.",
+          "words": [
+            {
+              "de": "das Ziel, -e",
+              "level": "A2",
+              "note": "цель"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "возникать, появляться",
+        "de": "auftreten (tritt auf, trat auf, ist aufgetreten)",
+        "speak": "auftreten",
+        "ex": "Dabei treten immer wieder Fragen auf.",
+        "synonyms": [
+          {
+            "de": "entstehen (entsteht, entstand, ist entstanden)",
+            "speak": "entstehen",
+            "diff": "Подчёркивает процесс появления.",
+            "ex": "Dabei entstehen neue Probleme.",
+            "analysis": {
+              "translation": "При этом возникают новые проблемы.",
+              "words": [
+                {
+                  "de": "entstehen",
+                  "level": "B2",
+                  "note": "возникать"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "При этом снова и снова возникают вопросы.",
+          "words": [
+            {
+              "de": "auftreten (tritt auf, trat auf, ist aufgetreten)",
+              "level": "B2",
+              "note": "возникать"
+            },
+            {
+              "de": "immer wieder",
+              "level": "B1",
+              "note": "снова и снова"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Trennbares Verb",
+              "rule": "auftreten → treten ... auf.",
+              "ref": "A2: trennbare Verben"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "category": "3. Kommunikation und Arbeit an einer Serie",
+    "items": [
+      {
+        "ru": "обдумывать, решать",
+        "de": "sich (Dat.) überlegen",
+        "speak": "sich überlegen",
+        "ex": "Wir haben uns überlegt, regelmäßig Videos zu machen.",
+        "synonyms": [
+          {
+            "de": "nachdenken (über + Akk.)",
+            "speak": "nachdenken",
+            "diff": "Больше про процесс размышления, чем о решении.",
+            "ex": "Wir denken über neue Themen nach.",
+            "analysis": {
+              "translation": "Мы размышляем о новых темах.",
+              "words": [
+                {
+                  "de": "nachdenken (denkt nach, dachte nach, hat nachgedacht)",
+                  "level": "B2",
+                  "note": "размышлять"
+                }
+              ],
+              "grammar": [
+                {
+                  "title": "Trennbares Verb",
+                  "rule": "nachdenken → denken ... nach.",
+                  "ref": "A2: trennbare Verben"
+                }
+              ]
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Мы решили регулярно делать видео.",
+          "words": [
+            {
+              "de": "sich überlegen (+ Akk.)",
+              "level": "B1",
+              "note": "обдумать, решить"
+            },
+            {
+              "de": "regelmäßig",
+              "level": "A2",
+              "note": "регулярно"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Perfekt reflexiv",
+              "rule": "haben uns überlegt — возвратный глагол в Perfekt.",
+              "ref": "B1: reflexive Verben"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "разбирать, отвечать на (тему)",
+        "de": "eingehen (auf + Akk.)",
+        "speak": "eingehen auf",
+        "ex": "Wir gehen gerne auf eure Fragen ein.",
+        "synonyms": [
+          {
+            "de": "beantworten (+ Akk.)",
+            "speak": "beantworten",
+            "diff": "Отвечать на вопрос (более прямо).",
+            "ex": "Wir beantworten eure Fragen im nächsten Video.",
+            "analysis": {
+              "translation": "Мы ответим на ваши вопросы в следующем видео.",
+              "words": [
+                {
+                  "de": "beantworten (+ Akk.)",
+                  "level": "B1",
+                  "note": "отвечать на"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Мы охотно разберём ваши вопросы.",
+          "words": [
+            {
+              "de": "eingehen (geht ein, ging ein, ist eingegangen) auf + Akk.",
+              "level": "B2",
+              "note": "разбирать, реагировать на"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Trennbares Verb + Präposition",
+              "rule": "eingehen auf + Akkusativ.",
+              "ref": "B2: Verben mit Präpositionen"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "возвращаться к чему-либо",
+        "de": "zurückkommen (auf + Akk.)",
+        "speak": "zurückkommen auf",
+        "ex": "Dann kommen wir darauf später zurück.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Тогда мы вернёмся к этому позже.",
+          "words": [
+            {
+              "de": "zurückkommen (kommt zurück, kam zurück, ist zurückgekommen)",
+              "level": "B1",
+              "note": "возвращаться"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Trennbares Verb",
+              "rule": "zurückkommen → kommen ... zurück.",
+              "ref": "A2: trennbare Verben"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "начинать, приступать",
+        "de": "loslegen (mit + Dat.)",
+        "speak": "loslegen",
+        "ex": "Morgen legen wir mit der monolithischen Architektur los.",
+        "synonyms": [
+          {
+            "de": "anfangen (mit + Dat.)",
+            "speak": "anfangen mit",
+            "diff": "Более нейтральный и частотный вариант.",
+            "ex": "Wir fangen morgen mit dem Thema an.",
+            "analysis": {
+              "translation": "Мы начнём с этой темы завтра.",
+              "words": [
+                {
+                  "de": "anfangen (fängt an, fing an, hat angefangen)",
+                  "level": "A2",
+                  "note": "начинать"
+                }
+              ],
+              "grammar": [
+                {
+                  "title": "Trennbares Verb",
+                  "rule": "anfangen → fangen ... an.",
+                  "ref": "A2: trennbare Verben"
+                }
+              ]
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Завтра мы начнём с монолитной архитектуры.",
+          "words": [
+            {
+              "de": "loslegen (mit + Dat.)",
+              "level": "B2",
+              "note": "начинать"
+            }
+          ],
+          "grammar": [
+            {
+              "title": "Trennbares Verb",
+              "rule": "loslegen → legen ... los.",
+              "ref": "A2: trennbare Verben"
+            }
+          ]
+        }
+      },
+      {
+        "ru": "то есть, иначе говоря",
+        "de": "sprich",
+        "speak": "sprich",
+        "ex": "Wir zerlegen Code in kleinere Einheiten, sprich in Komponenten.",
+        "synonyms": [
+          {
+            "de": "das heißt (d. h.)",
+            "speak": "das heißt",
+            "diff": "Очень частотный письменный и устный эквивалент.",
+            "ex": "Wir brauchen eine klare Struktur, das heißt eine gute Architektur.",
+            "analysis": {
+              "translation": "Нам нужна ясная структура, то есть хорошая архитектура.",
+              "words": [
+                {
+                  "de": "das heißt",
+                  "level": "B1",
+                  "note": "то есть"
+                }
+              ],
+              "grammar": []
+            }
+          }
+        ],
+        "analysis": {
+          "translation": "Мы разбиваем код на более мелкие единицы, то есть на компоненты.",
+          "words": [
+            {
+              "de": "sprich",
+              "level": "B2",
+              "note": "то есть"
+            }
+          ],
+          "grammar": []
+        }
+      },
+      {
+        "ru": "закономерно, естественно",
+        "de": "naturgemäß",
+        "speak": "naturgemäß",
+        "ex": "Naturgemäß treten dabei immer wieder Fragen auf.",
+        "synonyms": [],
+        "analysis": {
+          "translation": "Закономерно при этом снова и снова возникают вопросы.",
+          "words": [
+            {
+              "de": "naturgemäß",
+              "level": "B2",
+              "note": "естественным образом"
+            },
+            {
+              "de": "auftreten",
+              "level": "B2",
+              "note": "возникать"
+            }
+          ],
+          "grammar": []
+        }
+      }
+    ]
+  }
+];
+
+const PARAGRAPHS = [
+  {
+    "de": "Hey, wie ihr wisst, beschäftigen wir uns bei Senator Web viel mit Architektur und mit verteilter Architektur, und naturgemäß treten dabei immer wieder gewisse Fragen zu diesen Themenbereichen auf. Wir haben uns überlegt, dass wir regelmäßig kleine Videos machen wollen und dass wir diese Videos hier auf YouTube hochladen wollen.",
+    "ru": "Привет! Как вы знаете, мы в Senator Web много занимаемся архитектурой и распределённой архитектурой, и закономерно при этом снова и снова возникают вопросы по этим темам. Мы решили, что хотим регулярно делать короткие видео и загружать их здесь на YouTube.",
+    "analysis": {
+      "words": [
+        {
+          "de": "sich beschäftigen mit + Dat.",
+          "level": "B2",
+          "note": "заниматься чем-либо"
+        },
+        {
+          "de": "verteilt",
+          "level": "B2",
+          "note": "распределённый"
+        },
+        {
+          "de": "auftreten (tritt auf, trat auf, ist aufgetreten)",
+          "level": "B2",
+          "note": "возникать"
+        },
+        {
+          "de": "hochladen (lädt hoch, lud hoch, hat hochgeladen)",
+          "level": "B2",
+          "note": "загружать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "dass-Sätze",
+          "rule": "Wir haben uns überlegt, dass ... — придаточное.",
+          "ref": "B1: dass-Satz"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Wir wollen uns mit der Frage beschäftigen: Was ist Architektur? Welche Architekturmöglichkeiten gibt es und Ähnliches? Wenn ihr Fragen zu dem Thema habt, dann kommentiert gerne dieses Video oder kontaktiert uns und hinterlasst uns eure Fragen, dann gehen wir gerne darauf ein.",
+    "ru": "Мы хотим заняться вопросом: что такое архитектура? Какие архитектурные возможности существуют? Если у вас есть вопросы по этой теме, оставляйте комментарии под видео или свяжитесь с нами и задайте свои вопросы — мы охотно их разберём.",
+    "analysis": {
+      "words": [
+        {
+          "de": "sich beschäftigen mit + Dat.",
+          "level": "B2",
+          "note": "заниматься"
+        },
+        {
+          "de": "hinterlassen (hinterlässt, hinterließ, hat hinterlassen)",
+          "level": "B2",
+          "note": "оставлять"
+        },
+        {
+          "de": "eingehen (auf + Akk.)",
+          "level": "B2",
+          "note": "разбирать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "wenn-Satz",
+          "rule": "Wenn ihr Fragen ... habt, dann ...",
+          "ref": "B1: wenn-Satz"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Bei Architektur geht es prinzipiell erst mal nicht darum, Code zu schreiben, sondern eher um die Frage, wie ich Code strukturiere. Das heißt, wie ich Code in kleinere Einheiten zerlegen kann — sprich in Komponenten —, wie ich diese Komponenten schneide, wie ich sie nachher wieder kombinieren und orchestrieren kann.",
+    "ru": "В архитектуре в первую очередь речь идёт не о том, чтобы писать код, а скорее о том, как структурировать код. То есть как разбить код на более мелкие единицы — иначе говоря, на компоненты —, как разделить эти компоненты и как потом снова комбинировать и координировать их.",
+    "analysis": {
+      "words": [
+        {
+          "de": "strukturieren",
+          "level": "B2",
+          "note": "структурировать"
+        },
+        {
+          "de": "zerlegen (in + Akk.)",
+          "level": "B2",
+          "note": "разбивать на"
+        },
+        {
+          "de": "die Komponente, -n",
+          "level": "B2",
+          "note": "компонент"
+        },
+        {
+          "de": "kombinieren",
+          "level": "B2",
+          "note": "комбинировать"
+        },
+        {
+          "de": "orchestrieren",
+          "level": "B2",
+          "note": "оркестрировать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "nicht ..., sondern ...",
+          "rule": "противопоставление.",
+          "ref": "B1: Konnektoren"
+        },
+        {
+          "title": "es geht darum, ... zu ...",
+          "rule": "речь идёт о том, чтобы ...",
+          "ref": "B2: Infinitivsatz"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Die Frage nach der Architektur von Code ist die Frage nach einer vernünftigen und sauberen Struktur von Code. Dazu gucken wir uns in den nächsten Tagen verschiedene Architektur-Patterns an, und morgen legen wir los mit der monolithischen Architektur.",
+    "ru": "Вопрос об архитектуре кода — это вопрос о разумной и чистой структуре кода. Для этого мы в ближайшие дни рассмотрим разные архитектурные паттерны, а завтра начнём с монолитной архитектуры.",
+    "analysis": {
+      "words": [
+        {
+          "de": "vernünftig",
+          "level": "B2",
+          "note": "разумный"
+        },
+        {
+          "de": "sauber",
+          "level": "B1",
+          "note": "чистый"
+        },
+        {
+          "de": "das Pattern, -s",
+          "level": "B2",
+          "note": "паттерн"
+        },
+        {
+          "de": "loslegen (mit + Dat.)",
+          "level": "B2",
+          "note": "начинать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Trennbare Verben",
+          "rule": "gucken ... an, legen ... los.",
+          "ref": "A2: trennbare Verben"
+        }
+      ]
+    }
+  }
+];
+
+const EXTRA_PHRASES = [
+  {
+    "de": "Bei Architektur geht es darum, Code sauber zu strukturieren.",
+    "ru": "В архитектуре речь идёт о том, чтобы чисто структурировать код.",
+    "analysis": {
+      "translation": "В архитектуре речь идёт о том, чтобы чисто структурировать код.",
+      "words": [
+        {
+          "de": "strukturieren",
+          "level": "B2",
+          "note": "структурировать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "es geht darum, ... zu ...",
+          "rule": "тема/цель.",
+          "ref": "B2: Infinitivsatz"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Wir zerlegen die Anwendung in kleinere Komponenten.",
+    "ru": "Мы разбиваем приложение на более мелкие компоненты.",
+    "analysis": {
+      "translation": "Мы разбиваем приложение на более мелкие компоненты.",
+      "words": [
+        {
+          "de": "zerlegen (in + Akk.)",
+          "level": "B2",
+          "note": "разбивать на"
+        }
+      ],
+      "grammar": []
+    }
+  },
+  {
+    "de": "Diese Komponenten kann man später wieder kombinieren.",
+    "ru": "Эти компоненты можно позже снова комбинировать.",
+    "analysis": {
+      "translation": "Эти компоненты можно позже снова комбинировать.",
+      "words": [
+        {
+          "de": "kombinieren",
+          "level": "B2",
+          "note": "комбинировать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "können + Infinitiv",
+          "rule": "возможность.",
+          "ref": "A2: Modalverben"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Naturgemäß treten dabei immer wieder Fragen auf.",
+    "ru": "Закономерно при этом снова и снова возникают вопросы.",
+    "analysis": {
+      "translation": "Закономерно при этом снова и снова возникают вопросы.",
+      "words": [
+        {
+          "de": "auftreten",
+          "level": "B2",
+          "note": "возникать"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Trennbares Verb",
+          "rule": "treten ... auf.",
+          "ref": "A2: trennbare Verben"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Wir gehen gerne auf eure Fragen ein.",
+    "ru": "Мы охотно разберём ваши вопросы.",
+    "analysis": {
+      "translation": "Мы охотно разберём ваши вопросы.",
+      "words": [
+        {
+          "de": "eingehen (auf + Akk.)",
+          "level": "B2",
+          "note": "разбирать"
+        }
+      ],
+      "grammar": []
+    }
+  },
+  {
+    "de": "Morgen legen wir mit der monolithischen Architektur los.",
+    "ru": "Завтра мы начнём с монолитной архитектуры.",
+    "analysis": {
+      "translation": "Завтра мы начнём с монолитной архитектуры.",
+      "words": [
+        {
+          "de": "loslegen (mit + Dat.)",
+          "level": "B2",
+          "note": "начинать"
+        }
+      ],
+      "grammar": []
+    }
+  },
+  {
+    "de": "Eine saubere Struktur macht den Code verständlicher.",
+    "ru": "Чистая структура делает код более понятным.",
+    "analysis": {
+      "translation": "Чистая структура делает код более понятным.",
+      "words": [
+        {
+          "de": "verständlich",
+          "level": "B2",
+          "note": "понятный"
+        }
+      ],
+      "grammar": []
+    }
+  },
+  {
+    "de": "Hinterlasst uns eure Fragen in den Kommentaren.",
+    "ru": "Оставляйте нам свои вопросы в комментариях.",
+    "analysis": {
+      "translation": "Оставляйте нам свои вопросы в комментариях.",
+      "words": [
+        {
+          "de": "hinterlassen",
+          "level": "B2",
+          "note": "оставлять"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Imperativ",
+          "rule": "форма просьбы.",
+          "ref": "A2: Imperativ"
+        }
+      ]
+    }
+  },
+  {
+    "de": "Gute Architektur beginnt mit einer klaren Struktur.",
+    "ru": "Хорошая архитектура начинается с ясной структуры.",
+    "analysis": {
+      "translation": "Хорошая архитектура начинается с ясной структуры.",
+      "words": [
+        {
+          "de": "klar",
+          "level": "A2",
+          "note": "ясный"
+        }
+      ],
+      "grammar": []
+    }
+  },
+  {
+    "de": "Wir denken über neue Themen für die Serie nach.",
+    "ru": "Мы размышляем о новых темах для серии.",
+    "analysis": {
+      "translation": "Мы размышляем о новых темах для серии.",
+      "words": [
+        {
+          "de": "nachdenken (über + Akk.)",
+          "level": "B2",
+          "note": "размышлять"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Trennbares Verb",
+          "rule": "denken ... nach.",
+          "ref": "A2: trennbare Verben"
+        }
+      ]
+    }
+  }
+];
+
+// Другие варианты перевода фраз (ключ — исходная немецкая фраза из текста/примера/EXTRA_PHRASES).
+const PHRASE_VARIANTS = {
+  "Wir wollen uns mit der Frage beschäftigen: Was ist Architektur?": [
+    "Wir wollen uns mit der Frage befassen: Was ist Architektur?"
+  ],
+  "Welche Architekturmöglichkeiten gibt es und Ähnliches?": [
+    "Welche architektonischen Möglichkeiten gibt es?"
+  ],
+  "Bei Architektur geht es prinzipiell erst mal nicht darum, Code zu schreiben, sondern eher um die Frage, wie ich Code strukturiere.": [
+    "Bei der Architektur geht es nicht in erster Linie um das Schreiben von Code, sondern vielmehr darum, wie man Code strukturiert.",
+    "Bei der Architektur geht es nicht in erster Linie um das Schreiben von Code, sondern darum, wie man ihn strukturiert."
+  ],
+  "Das heißt, wie ich Code in kleinere Einheiten zerlegen kann — sprich in Komponenten —, wie ich diese Komponenten schneide, wie ich sie nachher wieder kombinieren und orchestrieren kann.": [
+    "Das heißt, wie man den Code in kleinere Einheiten – also in Komponenten – zerlegt, wie man diese Komponenten trennt und wie man sie dann wieder kombiniert und koordiniert.",
+    "Das heißt, wie man den Code in kleinere Einheiten – also Komponenten – zerlegt, wie man diese Komponenten trennt und wie man sie dann wieder kombiniert und koordiniert."
+  ],
+  "Die Frage nach der Architektur von Code ist die Frage nach einer vernünftigen und sauberen Struktur von Code.": [
+    "Eine Frage zur Codearchitektur ist eine Frage nach einer sinnvollen und sauberen Codestruktur."
+  ],
+  "Dazu gucken wir uns in den nächsten Tagen verschiedene Architektur-Patterns an, und morgen legen wir los mit der monolithischen Architektur.": [
+    "Dazu werden wir uns in den kommenden Tagen mit verschiedenen Architekturmustern befassen und morgen mit der monolithischen Architektur beginnen.",
+    "Dazu werden wir uns in den kommenden Tagen verschiedene Architekturmodelle ansehen und morgen mit der monolithischen Architektur beginnen."
+  ],
+  "Architektur ist die Frage nach einer sauberen Struktur von Code.": [
+    "Architektur ist eine Frage der reinen Codestruktur."
+  ],
+  "Bei Architektur geht es darum, wie ich Code strukturiere.": [
+    "Bei der Architektur geht es darum, wie ich den Code strukturiere.",
+    "Bei der Architektur geht es darum, wie ich Code strukturiere."
+  ],
+  "Man sollte den Code gut ordnen.": [
+    "Der Code sollte gut organisiert sein."
+  ],
+  "Man zerlegt Code in kleinere Einheiten.": [
+    "Der Code ist in kleinere Einheiten zerlegt.",
+    "Der Code ist in kleinere Einheiten unterteilt."
+  ],
+  "Wir zerlegen die Anwendung in kleinere Komponenten.": [
+    "Wir unterteilen die Anwendung in kleinere Komponenten."
+  ],
+  "Wir teilen das System in Module auf.": [
+    "Wir unterteilen das System in Module."
+  ],
+  "Die Komponenten kann man später wieder kombinieren.": [
+    "Die Komponenten können später wieder kombiniert werden."
+  ],
+  "Man kann diese Komponenten kombinieren und orchestrieren.": [
+    "Diese Komponenten können kombiniert und orchestriert werden."
+  ],
+  "Wir fügen die Teile wieder zusammen.": [
+    "Wir haben die Teile wieder zusammengefügt.",
+    "Wir setzen die Teile wieder zusammen."
+  ],
+  "Die Komponenten müssen sauber orchestriert werden.": [
+    "Die Komponenten müssen richtig aufeinander abgestimmt sein."
+  ],
+  "Die Teams müssen ihre Arbeit koordinieren.": [
+    "Teams müssen ihre Arbeit koordinieren."
+  ],
+  "Wir schauen uns verschiedene Architektur-Patterns an.": [
+    "Wir betrachten verschiedene Architekturmuster."
+  ],
+  "Wir beschäftigen uns viel mit verteilter Architektur.": [
+    "Wir machen viel verteilte Architektur."
+  ],
+  "Eine sinnvolle Struktur spart Zeit.": [
+    "Sinnvolle Struktur spart Zeit."
+  ],
+  "Der Code sollte klar strukturiert sein.": [
+    "Der Code muss klar strukturiert sein."
+  ],
+  "Dabei treten immer wieder Fragen auf.": [
+    "Gleichzeitig tauchen immer wieder Fragen auf."
+  ],
+  "Dabei entstehen neue Probleme.": [
+    "Gleichzeitig entstehen neue Probleme."
+  ],
+  "Wir haben uns überlegt, regelmäßig Videos zu machen.": [
+    "Wir haben beschlossen, regelmäßig Videos zu machen."
+  ],
+  "Dann kommen wir darauf später zurück.": [
+    "Dann kommen wir später darauf zurück."
+  ],
+  "Morgen legen wir mit der monolithischen Architektur los.": [
+    "Morgen beginnen wir mit der monolithischen Architektur."
+  ],
+  "Wir fangen morgen mit dem Thema an.": [
+    "Mit diesem Thema beginnen wir morgen.",
+    "Morgen beginnen wir mit diesem Thema."
+  ],
+  "Wir zerlegen Code in kleinere Einheiten, sprich in Komponenten.": [
+    "Wir zerlegen den Code in kleinere Einheiten, also in Komponenten.",
+    "Wir unterteilen den Code in kleinere Einheiten, also Komponenten."
+  ],
+  "Wir brauchen eine klare Struktur, das heißt eine gute Architektur.": [
+    "Wir brauchen eine klare Struktur, also eine gute Architektur."
+  ],
+  "Naturgemäß treten dabei immer wieder Fragen auf.": [
+    "Natürlich tauchen immer wieder Fragen auf."
+  ],
+  "Bei Architektur geht es darum, Code sauber zu strukturieren.": [
+    "Bei der Architektur geht es darum, Code sauber zu strukturieren.",
+    "Bei der Architektur geht es darum, Code richtig zu strukturieren."
+  ],
+  "Diese Komponenten kann man später wieder kombinieren.": [
+    "Diese Komponenten können später wieder kombiniert werden."
+  ]
+};
+
+const EXAM_TOPICS = [];
+const WORD_STRUCTURES = {
+  "struktur": {
+    "parts": [
+      {
+        "de": "strukturieren",
+        "ru": "структурировать"
+      }
+    ],
+    "note": "База для глагола strukturieren.",
+    "family": [
+      {
+        "de": "strukturieren",
+        "ru": "структурировать"
+      },
+      {
+        "de": "die Code-Struktur",
+        "ru": "структура кода"
+      }
+    ]
+  },
+  "komponente": {
+    "parts": [
+      {
+        "de": "die Komponente",
+        "ru": "компонент"
+      }
+    ],
+    "note": "Самостоятельная часть системы.",
+    "family": [
+      {
+        "de": "kombinieren",
+        "ru": "комбинировать"
+      },
+      {
+        "de": "zusammenfügen",
+        "ru": "соединять"
+      }
+    ]
+  },
+  "einheit": {
+    "parts": [
+      {
+        "de": "ein-",
+        "ru": "один"
+      },
+      {
+        "de": "-heit",
+        "ru": "суффикс"
+      }
+    ],
+    "note": "Единое целое → единица.",
+    "family": [
+      {
+        "de": "einheitlich",
+        "ru": "единый"
+      }
+    ]
+  },
+  "loslegen": {
+    "parts": [
+      {
+        "de": "los",
+        "ru": "старт"
+      },
+      {
+        "de": "legen",
+        "ru": "класть"
+      }
+    ],
+    "note": "Разговорный глагол: начинать.",
+    "family": [
+      {
+        "de": "anfangen",
+        "ru": "начинать"
+      }
+    ]
+  }
+};
+
+﻿const STORAGE_KEY = CONFIG.storagePrefix + '_learned';
+const FAV_STORAGE_KEY = CONFIG.storagePrefix + '_fav';
+const TEXT_MODE_KEY = CONFIG.storagePrefix + '_text_mode';
+const THEME_KEY = 'de_vocab_theme';
+
+let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let favSet = new Set(JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || '[]'));
+let openSet = new Set();
+let analysisOpenSet = new Set();
+let onlyFav = false;
+let hideLearned = false;
+const VOCAB_MODE_KEY = CONFIG.storagePrefix + '_vocab_mode';
+let vocabMode = localStorage.getItem(VOCAB_MODE_KEY) || 'both';
+let searchQuery = '';
+let speechRate = parseFloat(localStorage.getItem(CONFIG.storagePrefix + '_rate') || '1') || 1.0;
+function applySpeechRate(rate) {
+  speechRate = Math.min(1.5, Math.max(0.5, Math.round(rate * 20) / 20));
+  localStorage.setItem(CONFIG.storagePrefix + '_rate', String(speechRate));
+  document.querySelectorAll('.speed-range').forEach(r => { r.value = String(speechRate); });
+  document.querySelectorAll('.speed-value').forEach(v => { v.textContent = speechRate.toFixed(2) + '×'; });
+}
+let currentData = JSON.parse(JSON.stringify(DATA));
+
+const vocabContainer = document.getElementById('vocabContainer');
+const textContainer = document.getElementById('textContainer');
+const statsText = document.getElementById('statsText');
+const totalCountBadge = document.getElementById('totalCountBadge');
+const favCountBadge = document.getElementById('favCountBadge');
+
+
+
+// ===== Язык интерфейса (RU/DE) =====
+const UI_LANG_KEY = (typeof CONFIG !== 'undefined' && CONFIG.storagePrefix ? CONFIG.storagePrefix : 'vocab') + '_ui_lang';
+let uiLang = localStorage.getItem(UI_LANG_KEY) === 'ru' ? 'ru' : 'de';
+const UI = {
+  tabVocab: { ru: '🗂 Словарь', de: '🗂 Wörter' },
+  tabText: { ru: '📖 Текст и перевод', de: '📖 Text und Übersetzung' },
+  tabPhrases: { ru: '💬 Фразы', de: '💬 Sätze' },
+  tabExam: { ru: '🎓 Экзамен Goethe', de: '🎓 Goethe-Prüfung' },
+  stats: { ru: (l,t,f)=>'Выучено: ' + l + ' из ' + t + ' • Избранное: ' + f, de: (l,t,f)=>'Gelernt: ' + l + ' von ' + t + ' • Favoriten: ' + f },
+  speed: { ru: 'Скорость:', de: 'Tempo:' },
+  reset: { ru: 'Сброс', de: 'Reset' },
+  speedResetTitle: { ru: 'Сбросить на 1.0×', de: 'Auf 1.0× zurücksetzen' },
+  expandAll: { ru: 'Развернуть все', de: 'Alle aufklappen' },
+  collapseAll: { ru: 'Свернуть все', de: 'Alle zuklappen' },
+  shuffle: { ru: '🔀 Перемешать', de: '🔀 Mischen' },
+  onlyFav: { ru: '⭐ Только избранные', de: '⭐ Nur Favoriten' },
+  hideLearned: { ru: 'Скрыть выученные', de: 'Gelernte ausblenden' },
+  search: { ru: 'Поиск по русскому или немецкому слову...', de: 'Suche auf Deutsch oder Russisch...' },
+  videoLink: { ru: '▶ Смотреть видео на YouTube', de: '▶ Video auf YouTube ansehen' },
+  textBoth: { ru: '◫ DE | RU', de: '◫ DE | RU' },
+  textBothRuDe: { ru: '◫ RU | DE', de: '◫ RU | DE' },
+  textDe: { ru: '🇩🇪 Только немецкий', de: '🇩🇪 Nur Deutsch' },
+  textRu: { ru: '🇷🇺 Только русский', de: '🇷🇺 Nur Russisch' },
+  vocabModeDe: { ru: 'Только немецкий', de: 'Nur Deutsch' },
+  vocabModeBoth: { ru: 'DE + RU', de: 'DE + RU' },
+  vocabModeRu: { ru: 'Только русский', de: 'Nur Russisch' },
+  speakAllText: { ru: '🔊 Весь текст', de: '🔊 Ganzer Text' },
+  speakAllTextTitle: { ru: 'Озвучить весь немецкий текст', de: 'Den gesamten deutschen Text vorlesen' },
+  pause: { ru: '⏸ Пауза', de: '⏸ Pause' },
+  cont: { ru: '▶ Продолжить', de: '▶ Weiter' },
+  stop: { ru: '⏹ Стоп', de: '⏹ Stopp' },
+  pauseTitle: { ru: 'Пауза озвучки', de: 'Vorlesen pausieren' },
+  continueTitle: { ru: 'Продолжить озвучку', de: 'Vorlesen fortsetzen' },
+  stopTitle: { ru: 'Остановить озвучку', de: 'Vorlesen stoppen' },
+  speakAllPhrasesTitle: { ru: 'Озвучить видимые немецкие фразы по порядку', de: 'Sichtbare deutsche Sätze der Reihe nach vorlesen' },
+  phraseDe: { ru: '🇩🇪 Только немецкий', de: '🇩🇪 Nur Deutsch' },
+  phraseBoth: { ru: '🇩🇪🇷🇺 Немецкий + перевод и разбор', de: '🇩🇪🇷🇺 Deutsch + Übersetzung und Analyse' },
+  phraseRu: { ru: '🇷🇺 Сначала русский', de: '🇷🇺 Zuerst Russisch' },
+  allPhrases: { ru: 'Все фразы', de: 'Alle Sätze' },
+  fromText: { ru: 'Из текста', de: 'Aus dem Text' },
+  fromCards: { ru: 'Из примеров карточек', de: 'Aus Kartenbeispielen' },
+  newPhrases: { ru: '✨ Новые фразы', de: '✨ Neue Sätze' },
+  speakAllPhrases: { ru: '🔊 Все фразы', de: '🔊 Alle Sätze' },
+  export: { ru: '↓ Экспорт', de: '↓ Export' },
+  exportTitle: { ru: 'Экспорт слов', de: 'Wörter exportieren' },
+  exportBtnTitle: { ru: 'Экспорт слов урока для Anki или Quizlet (TSV/CSV)', de: 'Wörter der Lektion für Anki oder Quizlet exportieren (TSV/CSV)' },
+  exportHint: { ru: 'Скачайте или скопируйте слова урока для импорта в Anki/Quizlet. Формат: немецкий → русский (TSV/CSV), можно повторять в приложении.', de: 'Laden Sie die Wörter der Lektion herunter oder kopieren Sie sie für den Import in Anki/Quizlet. Format: Deutsch → Russisch (TSV/CSV), geeignet zum Wiederholen in der App.' },
+  exportCopy: { ru: '📋 Копировать TSV', de: '📋 TSV kopieren' },
+  exportTsv: { ru: '⬇ TSV', de: '⬇ TSV' },
+  exportCsv: { ru: '⬇ CSV', de: '⬇ CSV' },
+  exportCopied: { ru: (n) => 'Скопировано: ' + n + ' карточек (TSV). В Quizlet/Anki вставьте как импорт.', de: (n) => 'Kopiert: ' + n + ' Karten (TSV). In Quizlet/Anki als Import einfügen.' },
+  exportCopyFail: { ru: 'Не удалось скопировать. Используйте скачивание .tsv.', de: 'Kopieren fehlgeschlagen. Verwenden Sie den Download .tsv.' },
+  exportDownloaded: { ru: (n) => 'Скачано: ' + n, de: (n) => 'Heruntergeladen: ' + n },
+  copy: { ru: 'Копировать', de: 'Kopieren' },
+  copied: { ru: 'Скопировано', de: 'Kopiert' },
+  copyFail: { ru: 'Не удалось', de: 'Fehlgeschlagen' },
+  deepL: { ru: 'DeepL', de: 'DeepL' },
+  google: { ru: 'Google', de: 'Google' },
+  speakSel: { ru: '🔊 Озвучка', de: '🔊 Vorlesen' },
+  speakSelTitle: { ru: 'Озвучить выделенный текст', de: 'Markierten Text vorlesen' },
+  close: { ru: 'Закрыть', de: 'Schließen' },
+  themeDark: { ru: '🌙 Тёмная тема', de: '🌙 Dunkles Design' },
+  themeLight: { ru: '☀️ Светлая тема', de: '☀️ Helles Design' },
+  langBtn: { ru: 'DE', de: 'RU' },
+  langTitle: { ru: 'Переключить на немецкий интерфейс', de: 'Auf Russisch umschalten' },
+  examDesc: { ru: 'Темы устной части Goethe: презентация (🎤) и обсуждение с партнёром (🎙). По каждой теме — ключевые идеи и слова уровня урока, которыми можно отвечать на экзамене.', de: 'Themen für den mündlichen Goethe-Teil: Präsentation (🎤) und Diskussion mit Partner/in (🎙). Zu jedem Thema: Schlüsselideen und Wörter des Lektionsniveaus für die Prüfung.' },
+  noResults: { ru: 'Ничего не найдено. Попробуйте другой запрос.', de: 'Nichts gefunden. Versuchen Sie eine andere Suche.' },
+  nothingToExport: { ru: 'Нечего экспортировать', de: 'Nichts zu exportieren' },
+  showTranslation: { ru: 'Показать перевод', de: 'Übersetzung zeigen' },
+  hideTranslation: { ru: 'Скрыть перевод', de: 'Übersetzung ausblenden' },
+  showGerman: { ru: 'Показать немецкий', de: 'Deutsch zeigen' },
+  hideGerman: { ru: 'Скрыть немецкий', de: 'Deutsch ausblenden' },
+  revealHint: { ru: 'Нажмите, чтобы открыть перевод', de: 'Klicken, um die Übersetzung zu zeigen' },
+  analysisShow: { ru: 'Разбор предложения', de: 'Satzanalyse' },
+  analysisHide: { ru: 'Скрыть разбор', de: 'Analyse ausblenden' },
+  anText: { ru: 'Разбор абзаца', de: 'Absatzanalyse' },
+  anPhrase: { ru: 'Разбор фразы', de: 'Satzanalyse' },
+  analysisTranslation: { ru: 'Перевод предложения', de: 'Übersetzung des Satzes' },
+  analysisWords: { ru: (lvl) => 'Слова уровня ' + lvl, de: (lvl) => 'Wörter der Stufe ' + lvl },
+  analysisGrammar: { ru: 'Грамматика', de: 'Grammatik' },
+  analysisRule: { ru: (ref) => 'Правило: ' + ref, de: (ref) => 'Regel: ' + ref },
+  synonymsTitle: { ru: 'Синонимы и оттенки смысла', de: 'Synonyme und Bedeutungsnuancen' },
+  speakWord: { ru: 'Произнести слово', de: 'Wort vorlesen' },
+  speakExample: { ru: 'Произнести пример', de: 'Beispiel vorlesen' },
+  speakVariant: { ru: 'Произнести вариант', de: 'Variante vorlesen' },
+  speakParagraph: { ru: (n) => '🔊 Абзац ' + n, de: (n) => '🔊 Absatz ' + n },
+  phraseStats: { ru: (shown, learned, total, fav) => 'Показано: ' + shown + ' · Выучено: ' + learned + ' из ' + total + ' · В избранном: ' + fav, de: (shown, learned, total, fav) => 'Angezeigt: ' + shown + ' · Gelernt: ' + learned + ' von ' + total + ' · Favoriten: ' + fav },
+  expandTopic: { ru: 'Развернуть тему', de: 'Thema aufklappen' },
+  collapseTopic: { ru: 'Свернуть тему', de: 'Thema zuklappen' },
+  speakTopic: { ru: 'Озвучить название темы', de: 'Thema vorlesen' },
+  speak: { ru: 'Произнести', de: 'Vorlesen' },
+  speakPhrase: { ru: 'Произнести фразу', de: 'Satz vorlesen' },
+  favAdd: { ru: 'Добавить в избранное', de: 'Zu Favoriten hinzufügen' },
+  favRemove: { ru: 'В избранном (нажмите, чтобы убрать)', de: 'In Favoriten (klicken zum Entfernen)' },
+  learnedAdd: { ru: 'Отметить как выученную', de: 'Als gelernt markieren' },
+  learnedRemove: { ru: 'Выучено (нажмите, чтобы снять)', de: 'Gelernt (klicken zum Entfernen)' },
+  srcText: { ru: (n) => 'Из текста · абзац ' + n, de: (n) => 'Aus dem Text · Absatz ' + n },
+  srcCard: { ru: (w) => 'Из карточки: ' + w, de: (w) => 'Aus der Karte: ' + w },
+  srcSyn: { ru: (w) => 'Синоним: ' + w, de: (w) => 'Synonym: ' + w },
+  srcExtra: { ru: '✨ Новые фразы', de: '✨ Neue Sätze' },
+  otherVariants: { ru: 'Другие варианты', de: 'Andere Varianten' },
+  phraseHint: { ru: 'Нажмите «Показать немецкий», чтобы увидеть немецкий вариант.', de: 'Klicken Sie auf „Deutsch zeigen“, um den deutschen Satz zu sehen.' },
+  phraseEmptyFav: { ru: 'В избранном пока нет фраз в этом источнике. Нажмите ☆ на карточке фразы, чтобы добавить.', de: 'In dieser Quelle gibt es noch keine Favoriten-Sätze. Klicken Sie auf ☆ auf einer Satzkarte, um sie hinzuzufügen.' },
+  phraseEmptyLearned: { ru: 'Все видимые фразы выучены. Отключите «Скрыть выученные», чтобы увидеть их снова.', de: 'Alle sichtbaren Sätze sind gelernt. Schalten Sie „Gelernte ausblenden“ aus, um sie wieder zu sehen.' },
+  phraseEmpty: { ru: 'Фраз пока нет: нужны примеры карточек (ex) или абзацы (PARAGRAPHS).', de: 'Noch keine Sätze: Es werden Kartenbeispiele (ex) oder Absätze (PARAGRAPHS) benötigt.' },
+  anatomyShow: { ru: 'Анатомия слова', de: 'Wortaufbau' },
+  anatomyHide: { ru: 'Скрыть анатомию', de: 'Wortaufbau ausblenden' },
+  structureParts: { ru: 'Из чего состоит слово', de: 'Wortbestandteile' },
+  structureFamily: { ru: 'Словообразовательное гнездо', de: 'Wortfamilie' },
+  translating: { ru: 'Перевожу...', de: 'Übersetze...' },
+  translateFail: { ru: 'Не удалось перевести автоматически. Откройте DeepL или Google по ссылкам выше.', de: 'Automatische Übersetzung fehlgeschlagen. Öffnen Sie DeepL oder Google über die Links oben.' },
+  ttsUnsupported: { ru: 'Озвучка не поддерживается в этом браузере.', de: 'Vorlesen wird in diesem Browser nicht unterstützt.' },
+  examModeDe: { ru: 'Только немецкий', de: 'Nur Deutsch' },
+  examModeBoth: { ru: 'DE + RU', de: 'DE + RU' },
+  examEmpty: { ru: 'Темы для устной части экзамена пока не добавлены в этот файл.', de: 'Für die mündliche Prüfung sind in dieser Datei noch keine Themen enthalten.' },
+  fmtDiskussion: { ru: '🎙 Обсуждение · Diskussion', de: '🎙 Diskussion' },
+  fmtPlanen: { ru: '👥 Совместное планирование · Gemeinsam planen', de: '👥 Gemeinsam planen' },
+  fmtPraesentation: { ru: '🎤 Презентация · Präsentation', de: '🎤 Präsentation' },
+  examIdeas: { ru: 'Ключевые идеи — что обсудить', de: 'Kernideen – worüber sprechen' },
+  examWords: { ru: 'Полезные слова и выражения', de: 'Nützliche Wörter und Ausdrücke' }
+};
+function t(key, ...args) { const v = UI[key]; if (!v) return key; const val = v[uiLang] !== undefined ? v[uiLang] : v.ru; return typeof val === 'function' ? val(...args) : val; }
+function applyUiLang() {
+  const byId = id => document.getElementById(id);
+  const setText = (id, val) => { const el = byId(id); if (el) el.textContent = val; };
+  const setTitle = (id, val) => { const el = byId(id); if (el) el.title = val; };
+  const setAttr = (id, attr, val) => { const el = byId(id); if (el) el.setAttribute(attr, val); };
+  const vocabCountEl = byId('totalCountBadge'); const vCount = vocabCountEl ? vocabCountEl.textContent : '0';
+  const tabV = document.querySelector('[data-tab="vocab"]'); if (tabV) tabV.innerHTML = t('tabVocab') + ' (<span id="totalCountBadge">' + vCount + '</span>)';
+  setText('textTabBtn', t('tabText')); setText('phrasesTabBtn', t('tabPhrases')); setText('examTabBtn', t('tabExam'));
+  setText('videoLink', t('videoLink'));
+  setText('exportWordsBtn', t('export')); setTitle('exportWordsBtn', t('exportBtnTitle')); setAttr('exportWordsBtn', 'aria-label', t('exportTitle'));
+  setText('openAllBtn', t('expandAll')); setText('closeAllBtn', t('collapseAll')); setText('shuffleBtn', t('shuffle'));
+  const favBtn = byId('favFilterBtn'); if (favBtn) { const badge = byId('favCountBadge'); const c = badge ? badge.textContent : '0'; favBtn.innerHTML = t('onlyFav') + ' (<span id="favCountBadge">' + c + '</span>)'; }
+  setText('hideLearnedBtn', t('hideLearned'));
+  const searchInput = byId('searchInput'); if (searchInput) searchInput.placeholder = t('search');
+  document.querySelectorAll('.vocab-mode-btn').forEach(btn => { const m = btn.dataset.vmode; if (m === 'de') btn.textContent = t('vocabModeDe'); else if (m === 'ru') btn.textContent = t('vocabModeRu'); else btn.textContent = t('vocabModeBoth'); });
+  setText('speakAllTextBtn', t('speakAllText')); setTitle('speakAllTextBtn', t('speakAllTextTitle'));
+  setText('stopSpeechBtn', t('stop')); setTitle('stopSpeechBtn', t('stopTitle'));
+  setText('phrasesSpeakAllBtn', t('speakAllPhrases')); setTitle('phrasesSpeakAllBtn', t('speakAllPhrasesTitle'));
+  setText('phrasesStopBtn', t('stop')); setTitle('phrasesStopBtn', t('stopTitle'));
+  setText('phraseExpandAllBtn', t('expandAll')); setText('phraseCollapseAllBtn', t('collapseAll'));
+  setText('phraseShuffleBtn', t('shuffle')); setText('phraseHideLearnedBtn', t('hideLearned')); setText('phraseFavOnlyBtn', t('onlyFav'));
+  setText('examExpandAllBtn', t('expandAll')); setText('examCollapseAllBtn', t('collapseAll'));
+  document.querySelectorAll('.exam-mode-btn').forEach(btn => { btn.textContent = btn.dataset.emode === 'de' ? t('examModeDe') : t('examModeBoth'); });
+  const expTitle = document.querySelector('#exportPanel span[style*="font-weight:600"]'); if (expTitle) expTitle.textContent = t('exportTitle');
+  const expHint = byId('exportHint'); if (expHint) expHint.textContent = t('exportHint');
+  setText('exportCopyTsvBtn', t('exportCopy')); setText('exportTsvBtn', t('exportTsv')); setText('exportCsvBtn', t('exportCsv'));
+  setTitle('exportCloseBtn', t('close')); setTitle('selCloseBtn', t('close'));
+  setText('selSpeakBtn', t('speakSel')); setTitle('selSpeakBtn', t('speakSelTitle'));
+  setText('selCopyBtn', t('copy'));
+  setText('selDeepL', t('deepL')); setText('selGoogle', t('google'));
+  document.querySelectorAll('.speed-control > span:first-child').forEach(el => { el.textContent = t('speed'); });
+  document.querySelectorAll('.speed-reset').forEach(el => { el.textContent = t('reset'); el.title = t('speedResetTitle'); });
+  document.querySelectorAll('.phrase-mode-btn').forEach(btn => { const m = btn.dataset.phraseMode; if (m === 'de') btn.textContent = t('phraseDe'); if (m === 'both') btn.textContent = t('phraseBoth'); if (m === 'ru') btn.textContent = t('phraseRu'); });
+  document.querySelectorAll('.phrase-source-btn').forEach(btn => { const s = btn.dataset.phraseSource; if (s === 'all') btn.textContent = t('allPhrases'); if (s === 'text') btn.textContent = t('fromText'); if (s === 'cards') btn.textContent = t('fromCards'); if (s === 'extra') btn.textContent = t('newPhrases'); });
+  document.querySelectorAll('.text-mode-btn').forEach(btn => { const m = btn.dataset.mode; if (m === 'both') btn.textContent = t('textBoth'); if (m === 'both-ru-de') btn.textContent = t('textBothRuDe'); if (m === 'de') btn.textContent = t('textDe'); if (m === 'ru') btn.textContent = t('textRu'); });
+  const examDesc = document.querySelector('#examSection .controls-row .btn-group > span'); if (examDesc) examDesc.textContent = t('examDesc');
+  const langBtn = byId('langToggle'); if (langBtn) { langBtn.textContent = t('langBtn'); langBtn.title = t('langTitle'); }
+  const isDark = document.body.classList.contains('dark'); const themeToggle = byId('themeToggle'); if (themeToggle) themeToggle.textContent = isDark ? t('themeLight') : t('themeDark');
+  if (typeof updatePauseButtons === 'function') updatePauseButtons();
+  if (typeof updateStats === 'function') updateStats();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+  localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...favSet]));
+}
+function localizeConfigText(s){
+  if(uiLang!=='de' || !s) return s;
+  return s
+    .replace('Слова B2 по темам','Wörter B2 nach Themen')
+    .replace('Слова B1 по темам','Wörter B1 nach Themen')
+    .replace('B2 по темам','B2 nach Themen')
+    .replace('B1 по темам','B1 nach Themen')
+    .replace('Слова по теме видео','Wörter zum Video')
+    .replace('Слова из видео','Wörter aus dem Video')
+    .replace(/^Видео №\s*/, 'Video Nr. ')
+    .replace(/ из плейлиста$/, ' aus der Playlist')
+    .replace(/Словарь и текст/g, 'Wörter und Text');
+}
+function applyConfig() {
+  const pageTitle = localizeConfigText(CONFIG.pageTitle);
+  const badge = localizeConfigText(CONFIG.badge);
+  document.title = pageTitle;
+  document.getElementById('pageTitle').textContent = pageTitle;
+  document.getElementById('badgeText').textContent = badge;
+  const link = document.getElementById('videoLink');
+  if (CONFIG.youtubeUrl && CONFIG.youtubeUrl.trim()) { link.href = CONFIG.youtubeUrl; link.classList.remove('hidden'); }
+  else { link.classList.add('hidden'); }
+  if (!PARAGRAPHS || PARAGRAPHS.length === 0) { document.getElementById('textTabBtn').classList.add('hidden'); }
+  const phrasesTabBtn = document.getElementById('phrasesTabBtn');
+  if (phrasesTabBtn && !buildPhrases().length) phrasesTabBtn.classList.add('hidden');
+  const examTabBtn = document.getElementById('examTabBtn');
+  if (examTabBtn && !((typeof EXAM_TOPICS !== 'undefined' && EXAM_TOPICS) || []).length) examTabBtn.classList.add('hidden');
+  const phraseExtraBtn = document.getElementById('phraseExtraBtn');
+  if (phraseExtraBtn && !((typeof EXTRA_PHRASES !== 'undefined' && EXTRA_PHRASES) || []).length) phraseExtraBtn.classList.add('hidden');
+}
+let ttsQueue = [];
+let ttsCurrentEl = null;
+let ttsCurrentText = '';
+let ttsUtterance = null;
+// Подсветка при озвучке: событие onboundary есть не везде (Android Chrome и
+// Firefox для ряда немецких голосов его вообще не присылают), поэтому текст
+// читаем по предложениям и двигаем подсветку таймером, если boundary молчит.
+let ttsGeneration = 0;        // отсекает onend/onerror отменённых utterance
+let ttsChunks = [];           // предложения текущего текста: {text, offset, words, weightTotal}
+let ttsChunkIndex = 0;
+let ttsTimer = null;
+let ttsChunkStartedAt = 0;    // момент onstart текущего предложения (двигается при паузе)
+let ttsSpeakCalledAt = 0;
+let ttsPauseStartedAt = 0;
+let ttsBoundaryAt = 0;        // последний boundary текущего предложения
+let ttsLastHighlightKey = '';
+let ttsCharsPerSecond = 15;   // оценка скорости голоса при rate=1; калибруется по ходу чтения
+let ttsIsPaused = false;        // ручная пауза: speechSynthesis.pause() на Android/Chrome неработоспособна
+let ttsPausedResume = null;     // {pos, text, el, queue} — точка продолжения после паузы
+let ttsBoundaryPos = 0;         // последнее слово от onboundary (для точки паузы)
+function stopTtsTimer() { if (ttsTimer !== null) { clearInterval(ttsTimer); ttsTimer = null; } }
+function clearTtsHighlight() {
+  stopTtsTimer();
+  ttsLastHighlightKey = '';
+  if (!ttsCurrentEl) { ttsCurrentText = ''; return; }
+  const el = ttsCurrentEl;
+  const text = el.getAttribute('data-tts-original');
+  if (text !== null && el.isConnected) el.textContent = text;
+  if (text !== null) el.removeAttribute('data-tts-original');
+  ttsCurrentEl = null;
+  ttsCurrentText = '';
+}
+function highlightCharRange(el, text, charIndex, charLength) {
+  if (!el || !el.isConnected) return;
+  const original = el.getAttribute('data-tts-original') ?? text;
+  if (!el.getAttribute('data-tts-original')) el.setAttribute('data-tts-original', original);
+  let start = Math.max(0, Math.min(charIndex || 0, original.length));
+  let end = (charLength && charLength > 1) ? Math.min(start + charLength, original.length) : start;
+  // Подсвечиваем слово целиком: расширяемся в обе стороны до пробела.
+  // (Раньше здесь был сломанный класс /[s...]/ вместо /\s/ — слово резалось на букве «s».)
+  while (start > 0 && !/\s/.test(original[start - 1])) start--;
+  while (end < original.length && !/\s/.test(original[end])) end++;
+  if (start >= end) { // попали в пробел — берём следующее слово
+    while (start < original.length && /\s/.test(original[start])) start++;
+    end = start;
+    while (end < original.length && !/\s/.test(original[end])) end++;
+    if (start >= end) return;
+  }
+  const key = start + ':' + end;
+  if (key === ttsLastHighlightKey && el === ttsCurrentEl) return;
+  ttsLastHighlightKey = key;
+  el.innerHTML = '';
+  el.appendChild(document.createTextNode(original.slice(0, start)));
+  const mark = document.createElement('span');
+  mark.className = 'tts-highlight';
+  mark.textContent = original.slice(start, end);
+  el.appendChild(mark);
+  el.appendChild(document.createTextNode(original.slice(end)));
+  // Длинный абзац на телефоне: текущее слово должно оставаться на экране.
+  try {
+    const r = mark.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) mark.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } catch (e) {}
+}
+function pickGermanVoice() {
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => /^de([-_]|$)/i.test(v.lang || '')) || null;
+  } catch (e) { return null; }
+}
+function ttsWordWeight(word) {
+  let w = word.length;
+  if (/[,;:]/.test(word[word.length - 1])) w += 4;       // пауза на знаке препинания
+  else if (/[.!?…]/.test(word[word.length - 1])) w += 6;
+  return w;
+}
+function splitTtsChunks(text) {
+  const raw = [];
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c !== '.' && c !== '!' && c !== '?' && c !== '…') continue;
+    let j = i + 1;
+    while (j < text.length && /["'»”’“)\]]/.test(text[j])) j++;
+    if (j < text.length && !/\s/.test(text[j])) continue; // напр. десятичная дробь 12.30
+    let k = j;
+    while (k < text.length && /\s/.test(text[k])) k++;
+    if (k < text.length && !/[A-ZÄÖÜ0-9]/.test(text[k]) && !/["„“»]/.test(text[k])) continue;
+    if (c === '.') { // сокращения вида z. B. / Dr. / bzw. не режем по точке
+      const tail = text.slice(start, i).trimEnd();
+      const lastWord = (tail.split(/\s+/).pop() || '');
+      if (lastWord.length <= 1 || /^(dr|bzw|etc|ca|evtl|inkl|usw|bspw)$/i.test(lastWord)) continue;
+    }
+    const piece = text.slice(start, j);
+    if (piece.trim()) raw.push({ text: piece, offset: start });
+    start = j;
+    i = j - 1;
+  }
+  const rest = text.slice(start);
+  if (rest.trim()) raw.push({ text: rest, offset: start });
+  // Слишком длинные предложения делим по клаузам, чтобы оценка таймера не уезжала далеко от голоса.
+  const chunks = [];
+  for (const part of raw) {
+    let piece = part.text;
+    let off = part.offset;
+    while (piece.length > 340) {
+      const cut = Math.max(piece.lastIndexOf(', ', 340), piece.lastIndexOf('; ', 340), piece.lastIndexOf(': ', 340));
+      if (cut <= 120) break;
+      chunks.push({ text: piece.slice(0, cut + 1), offset: off });
+      off += cut + 1;
+      piece = piece.slice(cut + 1);
+    }
+    chunks.push({ text: piece, offset: off });
+  }
+  return chunks
+    .map(ch => {
+      const lead = ch.text.length - ch.text.trimStart().length;
+      return { text: ch.text.trim(), offset: ch.offset + lead, words: null, weightTotal: 0 };
+    })
+    .filter(ch => ch.text);
+}
+function prepareChunkWords(chunk) {
+  const words = [];
+  let m;
+  const re = /\S+/g;
+  while ((m = re.exec(chunk.text)) !== null) {
+    words.push({ start: chunk.offset + m.index, end: chunk.offset + m.index + m[0].length, weight: ttsWordWeight(m[0]) });
+  }
+  const total = words.reduce((s, w) => s + w.weight, 0) || 1;
+  const estMs = Math.max(250, total / (ttsCharsPerSecond * speechRate) * 1000);
+  let acc = 0;
+  words.forEach(w => { w.startMs = acc / total * estMs; acc += w.weight; w.endMs = acc / total * estMs; });
+  chunk.words = words;
+  chunk.weightTotal = total;
+}
+function calibrateTtsSpeed(chunk) {
+  if (!ttsChunkStartedAt || !chunk) return;
+  const dur = (Date.now() - ttsChunkStartedAt) / 1000;
+  if (dur < 0.4 || chunk.text.length < 10) return;
+  // Фактическая скорость этого голоса — для оценки следующих предложений/абзацев.
+  const measured = ((chunk.weightTotal || chunk.text.length) / dur) / (speechRate || 1);
+  if (!(measured >= 5 && measured <= 35)) return;
+  ttsCharsPerSecond = Math.min(35, Math.max(5, ttsCharsPerSecond * 0.65 + measured * 0.35));
+}
+function tickTtsHighlight() {
+  const el = ttsCurrentEl;
+  if (!el || !el.isConnected) return;
+  if (ttsIsPaused) return;
+  if (window.speechSynthesis && window.speechSynthesis.paused) return;
+  if (!ttsChunkStartedAt) { // движок без onstart — таймер от момента speak()
+    if (Date.now() - ttsSpeakCalledAt > 900) ttsChunkStartedAt = ttsSpeakCalledAt;
+    else return;
+  }
+  if (ttsBoundaryAt && Date.now() - ttsBoundaryAt < 700) return; // boundary свежий — он точнее таймера
+  const chunk = ttsChunks[ttsChunkIndex];
+  if (!chunk || !chunk.words || !chunk.words.length) return;
+  const elapsed = Date.now() - ttsChunkStartedAt;
+  let word = chunk.words[chunk.words.length - 1];
+  for (const cand of chunk.words) { if (elapsed < cand.endMs) { word = cand; break; } }
+  highlightCharRange(el, ttsCurrentText, word.start, word.end - word.start);
+}
+function _finishTtsItem(gen) {
+  if (gen !== ttsGeneration) return;
+  const next = ttsQueue.length ? ttsQueue.shift() : null;
+  ttsChunks = [];
+  ttsChunkIndex = 0;
+  clearTtsHighlight();
+  if (next) _speakItem(next.text, next.el, gen);
+  else updatePauseButtons();
+}
+function _speakChunk(gen, fullText, highlightEl) {
+  const chunk = ttsChunks[ttsChunkIndex];
+  if (!chunk) { _finishTtsItem(gen); return; }
+  const utt = new SpeechSynthesisUtterance(chunk.text);
+  ttsUtterance = utt; // Android Chrome может убирать utterance в GC — держим ссылку
+  utt.lang = 'de-DE';
+  const voice = pickGermanVoice();
+  if (voice) utt.voice = voice;
+  utt.rate = speechRate;
+  ttsBoundaryAt = 0;
+  ttsBoundaryPos = chunk.offset;
+  ttsChunkStartedAt = 0;
+  ttsPauseStartedAt = 0;
+  ttsSpeakCalledAt = Date.now();
+  prepareChunkWords(chunk);
+  if (highlightEl) {
+    utt.onboundary = (e) => {
+      if (gen !== ttsGeneration || highlightEl !== ttsCurrentEl || !highlightEl.isConnected) return;
+      if (typeof e.charIndex !== 'number') return;
+      ttsBoundaryAt = Date.now();
+      ttsBoundaryPos = chunk.offset + e.charIndex;
+      highlightCharRange(highlightEl, fullText, ttsBoundaryPos, e.charLength);
+    };
+    // Первое слово подсвечиваем сразу: на устройствах без boundary это единственный сигнал старта.
+    if (chunk.words.length) highlightCharRange(highlightEl, fullText, chunk.words[0].start, chunk.words[0].end - chunk.words[0].start);
+  }
+  utt.onstart = () => {
+    if (gen !== ttsGeneration || ttsChunkStartedAt) return;
+    ttsChunkStartedAt = Date.now();
+  };
+  utt.onend = () => {
+    if (gen !== ttsGeneration) return;
+    calibrateTtsSpeed(chunk);
+    ttsChunkIndex++;
+    if (ttsChunkIndex < ttsChunks.length) _speakChunk(gen, fullText, highlightEl);
+    else _finishTtsItem(gen);
+  };
+  utt.onerror = () => {
+    if (gen !== ttsGeneration) return;
+    ttsQueue = [];
+    ttsChunks = [];
+    ttsChunkIndex = 0;
+    clearTtsHighlight();
+    updatePauseButtons();
+  };
+  try { window.speechSynthesis.speak(utt); }
+  catch (e) { utt.onerror && utt.onerror(e); }
+  updatePauseButtons();
+}
+function _speakItem(text, highlightEl, gen, baseOffset) {
+  const clean = (text || '').trim();
+  const from = baseOffset ? Math.max(0, Math.min(baseOffset, clean.length)) : 0;
+  ttsCurrentEl = highlightEl || null;
+  ttsCurrentText = clean;
+  ttsChunks = clean ? splitTtsChunks(clean.slice(from)).map(ch => { ch.offset += from; return ch; }) : [];
+  ttsChunkIndex = 0;
+  stopTtsTimer();
+  if (highlightEl && clean) {
+    highlightEl.setAttribute('data-tts-original', clean);
+    ttsTimer = setInterval(tickTtsHighlight, 90);
+  }
+  if (!ttsChunks.length) { _finishTtsItem(gen); return; }
+  _speakChunk(gen, clean, highlightEl);
+}
+function currentTtsWordStart() {
+  const chunk = ttsChunks[ttsChunkIndex];
+  if (!chunk || !chunk.words || !chunk.words.length) return chunk ? chunk.offset : 0;
+  // Свежий onboundary точнее таймера — продолжаем с его слова.
+  if (ttsBoundaryAt && Date.now() - ttsBoundaryAt < 1500) {
+    let pos = Math.max(chunk.offset, Math.min(ttsBoundaryPos, ttsCurrentText.length));
+    while (pos > 0 && !/\s/.test(ttsCurrentText[pos - 1])) pos--;
+    return pos;
+  }
+  if (!ttsChunkStartedAt) return chunk.words[0].start;
+  const elapsed = Date.now() - ttsChunkStartedAt;
+  for (const w of chunk.words) { if (elapsed < w.endMs) return w.start; }
+  return chunk.words[chunk.words.length - 1].start;
+}
+function speakText(text, highlightEl) {
+  if (!('speechSynthesis' in window)) return;
+  ttsGeneration++;
+  ttsIsPaused = false;
+  ttsPausedResume = null;
+  ttsQueue = [];
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  clearTtsHighlight();
+  _speakItem(text, highlightEl, ttsGeneration);
+}
+function speakSequence(items) {
+  if (!('speechSynthesis' in window)) return;
+  ttsGeneration++;
+  ttsIsPaused = false;
+  ttsPausedResume = null;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  clearTtsHighlight();
+  ttsQueue = items.slice(1).map(x => ({ text: x.text, el: x.el }));
+  const first = items[0];
+  if (first) _speakItem(first.text, first.el, ttsGeneration);
+  else updatePauseButtons();
+}
+function stopSpeech() {
+  if (!('speechSynthesis' in window)) return;
+  ttsGeneration++;
+  ttsIsPaused = false;
+  ttsPausedResume = null;
+  ttsQueue = [];
+  ttsChunks = [];
+  ttsChunkIndex = 0;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  clearTtsHighlight();
+  updatePauseButtons();
+}
+function pauseSpeech() {
+  if (!('speechSynthesis' in window)) return;
+  if (ttsIsPaused) return;
+  if (!ttsChunks.length && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) return; // нечего ставить на паузу
+  // speechSynthesis.pause() на Android Chrome часто не работает, а resume в Chrome
+  // может начать utterance заново. Поэтому пауза ручная: запоминаем текущее слово,
+  // отменяем речь, а при продолжении озвучиваем текст с этого слова.
+  ttsPausedResume = { pos: currentTtsWordStart(), text: ttsCurrentText, el: ttsCurrentEl, queue: ttsQueue.slice() };
+  ttsIsPaused = true;
+  ttsGeneration++; // onend/onerror отменённого utterance не должны двигать очередь
+  stopTtsTimer();
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  // Подсветку не сбрасываем: текущее слово остаётся выделенным на паузе.
+  updatePauseButtons();
+}
+function resumeSpeech() {
+  if (!('speechSynthesis' in window)) return;
+  if (!ttsIsPaused) {
+    if (window.speechSynthesis.paused) { try { window.speechSynthesis.resume(); } catch (e) {} updatePauseButtons(); }
+    return;
+  }
+  const saved = ttsPausedResume;
+  ttsIsPaused = false;
+  ttsPausedResume = null;
+  ttsGeneration++;
+  ttsQueue = saved ? saved.queue.slice() : [];
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  if (saved && saved.text) _speakItem(saved.text, saved.el, ttsGeneration, saved.pos || 0);
+  else updatePauseButtons();
+}
+function togglePauseSpeech() { if (!('speechSynthesis' in window)) return; if (ttsIsPaused) resumeSpeech(); else pauseSpeech(); }
+function updatePauseButtons() {
+  const paused = ttsIsPaused || (('speechSynthesis' in window) && window.speechSynthesis.paused);
+  document.querySelectorAll('.pause-speech-btn').forEach(btn => { btn.textContent = paused ? t('cont') : t('pause'); btn.title = paused ? t('continueTitle') : t('pauseTitle'); });
+}
+// Chrome отдаёт список голосов не сразу — прогреваем его заранее.
+try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
+function getAllItems() { return currentData.flatMap(cat => cat.items); }
+function updateStats() {
+  const all = getAllItems();
+  const _totalCountBadge = document.getElementById('totalCountBadge');
+  const _favCountBadge = document.getElementById('favCountBadge');
+  const _statsText = document.getElementById('statsText');
+  if (_totalCountBadge) _totalCountBadge.textContent = all.length;
+  if (_favCountBadge) _favCountBadge.textContent = favSet.size;
+  if (_statsText) _statsText.textContent = t('stats', learnedSet.size, all.length, favSet.size);
+}
+        function renderAnalysis(target, a, aKey, rootSpeak, rootDe, compact, label) {
+          const aOpen = analysisOpenSet.has(aKey);
+          const btnLabel = label || t('analysisShow');
+          const aBtn = document.createElement('button');
+          aBtn.className = compact ? 'analysis-btn-sm' : 'analysis-btn';
+          const _aHide = t('analysisHide'); const _aShow = btnLabel; aBtn.innerHTML = aOpen ? '<span class="chev">▴</span><span>' + _aHide + '</span>' : '<span class="chev">▾</span><span>' + _aShow + '</span>';
+          aBtn.onclick = (e) => { e.stopPropagation(); if (analysisOpenSet.has(aKey)) analysisOpenSet.delete(aKey); else analysisOpenSet.add(aKey); renderVocab(); renderText(); renderPhrases(); };
+          target.appendChild(aBtn);
+          if (!aOpen) return;
+          const box = document.createElement('div'); box.className = 'analysis-block';
+          if (a.translation) {
+            const sec = document.createElement('div'); sec.className = 'analysis-sec analysis-sec-translation';
+            const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = t('analysisTranslation');
+            const txt = document.createElement('div'); txt.className = 'analysis-translation'; txt.textContent = a.translation;
+            sec.appendChild(lab); sec.appendChild(txt); box.appendChild(sec);
+          }
+          if (a.words && a.words.length) {
+            const norm = s => (s || '').toLowerCase().replace(/[ä]/g,'ae').replace(/[ö]/g,'oe').replace(/[ü]/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+            const speakBase = norm((rootSpeak || rootDe || '').split(/[,(\/]/)[0]);
+            const filteredWords = a.words.filter(w => {
+              const wd = norm((w.de || '').split(/[,(\/]/)[0]);
+              return !(speakBase && wd && (wd === speakBase || wd.startsWith(speakBase) || speakBase.startsWith(wd)));
+            });
+            const list = filteredWords.length ? filteredWords : a.words;
+            const sec = document.createElement('div');
+            const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = t('analysisWords', 'B1+');
+            const ul = document.createElement('ul'); ul.className = 'analysis-list';
+            list.forEach(w => {
+              const li = document.createElement('li');
+              const row = document.createElement('div'); row.className = 'analysis-word-row';
+              const left = document.createElement('div');
+              const name = document.createElement('span'); name.className = 'analysis-word'; name.textContent = w.de;
+              left.appendChild(name);
+              if (w.level) { const lv = document.createElement('span'); lv.className = 'analysis-level'; lv.textContent = w.level; left.appendChild(lv); }
+              row.appendChild(left);
+              const speakBtn = document.createElement('button'); speakBtn.className = 'speak-btn-sm'; speakBtn.textContent = '🔊'; speakBtn.title = t('speak');
+              speakBtn.onclick = () => speakText(w.speak || (w.de || '').split(/[,(]/)[0].replace(/\(.*?\)/g,'').trim());
+              row.appendChild(speakBtn);
+              li.appendChild(row);
+              if (w.note) { const note = document.createElement('div'); note.className = 'analysis-note'; note.textContent = w.note; li.appendChild(note); }
+              ul.appendChild(li);
+            });
+            sec.appendChild(lab); sec.appendChild(ul); box.appendChild(sec);
+          }
+          if (a.grammar && a.grammar.length) {
+            const sec = document.createElement('div');
+            const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = t('analysisGrammar');
+            sec.appendChild(lab);
+            a.grammar.forEach(g => {
+              const gbox = document.createElement('div'); gbox.className = 'analysis-grammar';
+              if (g.title) { const titleEl = document.createElement('div'); titleEl.className = 'analysis-grammar-title'; titleEl.textContent = g.title; gbox.appendChild(titleEl); }
+              if (g.rule) { const r = document.createElement('div'); r.className = 'analysis-note'; r.textContent = g.rule; gbox.appendChild(r); }
+              if (g.ref) { const ref = document.createElement('div'); ref.className = 'analysis-ref'; ref.textContent = t('analysisRule', g.ref); gbox.appendChild(ref); }
+              sec.appendChild(gbox);
+            });
+            box.appendChild(sec);
+          }
+          target.appendChild(box);
+        }
+
+
+function applyDeOnlyContent(root) {
+  if (!root) return;
+  root.querySelectorAll('.analysis-sec-translation, .syn-diff, .analysis-note, .analysis-grammar-title, .analysis-ref').forEach(el => {
+    if (el.classList.contains('analysis-sec-translation') || /[А-Яа-яЁё]/.test(el.textContent)) el.style.display = 'none';
+  });
+}
+function applyVocabMode(){ const c=document.getElementById('vocabContainer'); if(c){ c.classList.toggle('vmode-de', vocabMode==='de'); c.classList.toggle('vmode-ru', vocabMode==='ru'); } document.querySelectorAll('.vocab-mode-btn').forEach(btn=>btn.classList.toggle('active', btn.dataset.vmode===vocabMode)); }
+function renderVocab() {
+  applyVocabMode();
+  vocabContainer.innerHTML = '';
+  const q = searchQuery.trim().toLowerCase();
+  currentData.forEach(cat => {
+    const filtered = cat.items.filter(item => {
+      if (onlyFav && !favSet.has(item.de)) return false;
+      if (hideLearned && learnedSet.has(item.de)) return false;
+      if (q) {
+        const inRu = item.ru.toLowerCase().includes(q);
+        const inDe = item.de.toLowerCase().includes(q);
+        const inEx = (item.ex || '').toLowerCase().includes(q);
+        const inSyn = (item.synonyms || []).some(s => (s.de || '').toLowerCase().includes(q) || (s.diff || '').toLowerCase().includes(q) || (s.ex || '').toLowerCase().includes(q));
+        if (!inRu && !inDe && !inEx && !inSyn) return false;
+      }
+      return true;
+    });
+    if (!filtered.length) return;
+    const section = document.createElement('div'); section.className = 'category-section';
+    const title = document.createElement('h2'); title.className = 'category-title'; title.textContent = cat.category; section.appendChild(title);
+    const grid = document.createElement('div'); grid.className = 'cards-grid';
+    filtered.forEach(item => {
+      const isLearned = learnedSet.has(item.de); const isFav = favSet.has(item.de); const isOpen = openSet.has(item.de);
+      const card = document.createElement('div'); card.className = 'card' + (isLearned ? ' learned' : '') + (!isOpen ? ' closed' : '');
+      if (!isOpen) { card.onclick = () => { openSet.add(item.de); renderVocab(); }; }
+      const header = document.createElement('div'); header.className = 'card-header';
+      if (isOpen) { header.onclick = () => { openSet.delete(item.de); renderVocab(); }; }
+      const ruEl = document.createElement('div'); ruEl.className = 'ru-word'; ruEl.textContent = item.ru;
+      const actions = document.createElement('div'); actions.className = 'card-actions';
+      const favBtn = document.createElement('button'); favBtn.className = 'icon-btn fav' + (isFav ? ' active' : ''); favBtn.title = isFav ? t('favRemove') : t('favAdd'); favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.onclick = e => { e.stopPropagation(); if (favSet.has(item.de)) favSet.delete(item.de); else favSet.add(item.de); saveState(); updateStats(); renderVocab(); };
+      const checkBtn = document.createElement('button'); checkBtn.className = 'icon-btn check' + (isLearned ? ' active' : ''); checkBtn.title = isLearned ? t('learnedRemove') : t('learnedAdd'); checkBtn.textContent = '✓';
+      checkBtn.onclick = e => { e.stopPropagation(); if (learnedSet.has(item.de)) learnedSet.delete(item.de); else learnedSet.add(item.de); saveState(); updateStats(); renderVocab(); };
+      actions.appendChild(favBtn); actions.appendChild(checkBtn); header.appendChild(ruEl); header.appendChild(actions); card.appendChild(header);
+      const showContent = isOpen || vocabMode === 'de';
+      if (!showContent) {
+        const revealHint = document.createElement('span'); revealHint.className = 'reveal-hint'; revealHint.textContent = t('revealHint');
+        revealHint.onclick = e => { e.stopPropagation(); openSet.add(item.de); renderVocab(); }; card.appendChild(revealHint);
+      } else {
+        const deContent = document.createElement('div'); deContent.className = 'de-content';
+        const mainRow = document.createElement('div'); mainRow.className = 'de-main-row';
+        const deWord = document.createElement('div'); deWord.className = 'de-word'; deWord.textContent = item.de;
+        const speakWordBtn = document.createElement('button'); speakWordBtn.className = 'speak-btn'; speakWordBtn.textContent = '🔊'; speakWordBtn.title = t('speakWord'); speakWordBtn.onclick = () => speakText(item.speak || item.de);
+        mainRow.appendChild(deWord); mainRow.appendChild(speakWordBtn); deContent.appendChild(mainRow);
+        if (item.ex) {
+          const exBox = document.createElement('div'); exBox.className = 'example-box';
+          const exText = document.createElement('span'); exText.textContent = item.ex;
+          const speakExBtn = document.createElement('button'); speakExBtn.className = 'speak-btn'; speakExBtn.textContent = '🔊'; speakExBtn.title = t('speakExample'); speakExBtn.onclick = () => speakText(item.ex);
+          exBox.appendChild(exText); exBox.appendChild(speakExBtn); deContent.appendChild(exBox);
+        }
+        if (item.analysis) {
+          renderAnalysis(deContent, item.analysis, item.de, item.speak, item.de, false);
+        }
+        if (getWordStructure(item)) {
+          renderStructure(deContent, getWordStructure(item), item.de, false);
+        }
+
+
+        if (item.synonyms && item.synonyms.length) {
+          const synBlock = document.createElement('div'); synBlock.className = 'synonyms-block';
+          const synTitle = document.createElement('div'); synTitle.className = 'synonyms-title'; synTitle.textContent = t('synonymsTitle'); synBlock.appendChild(synTitle);
+          item.synonyms.forEach(syn => {
+            const synItem = document.createElement('div'); synItem.className = 'syn-item';
+            const synHead = document.createElement('div'); synHead.className = 'syn-head';
+            const synDe = document.createElement('span'); synDe.textContent = syn.de;
+            const synSpeak = document.createElement('button'); synSpeak.className = 'speak-btn'; synSpeak.textContent = '🔊'; synSpeak.title = t('speakWord'); synSpeak.onclick = () => speakText(syn.speak || syn.de);
+            synHead.appendChild(synDe); synHead.appendChild(synSpeak);
+            const synDiff = document.createElement('div'); synDiff.className = 'syn-diff'; synDiff.textContent = syn.diff || '';
+            synItem.appendChild(synHead); if (syn.diff) synItem.appendChild(synDiff);
+            if (syn.ex) {
+              const exRow = document.createElement('div'); exRow.className = 'syn-ex-row';
+              const synEx = document.createElement('div'); synEx.className = 'syn-ex'; synEx.textContent = `«${syn.ex}»`;
+              const synExSpeak = document.createElement('button'); synExSpeak.className = 'speak-btn-sm'; synExSpeak.textContent = '🔊'; synExSpeak.title = t('speakExample');
+              synExSpeak.onclick = () => speakText(syn.ex);
+              exRow.appendChild(synEx); exRow.appendChild(synExSpeak); synItem.appendChild(exRow);
+            }
+            if (syn.analysis) {
+              renderAnalysis(synItem, syn.analysis, item.de + '::syn::' + (syn.de || ''), syn.speak, syn.de, true);
+            }
+            if (getWordStructure(syn)) {
+              renderStructure(synItem, getWordStructure(syn), item.de + '::synstruct::' + (syn.de || ''), true);
+            }
+            synBlock.appendChild(synItem);
+          });
+          deContent.appendChild(synBlock);
+        }
+        const hideBtn = document.createElement('button'); hideBtn.className = 'hide-link'; hideBtn.textContent = t('hideTranslation'); hideBtn.onclick = () => { openSet.delete(item.de); renderVocab(); };
+        deContent.appendChild(hideBtn); card.appendChild(deContent);
+      }
+      grid.appendChild(card);
+    });
+    section.appendChild(grid); vocabContainer.appendChild(section);
+  });
+  if (vocabMode === 'de') applyDeOnlyContent(vocabContainer);
+  updateStats();
+}
+let textMode = localStorage.getItem(TEXT_MODE_KEY) || 'both';
+function renderText() {
+  clearTtsHighlight();
+  textContainer.innerHTML = '';
+  PARAGRAPHS.forEach((p, idx) => {
+    const card = document.createElement('div'); card.className = 'paragraph-card';
+    const toolbar = document.createElement('div'); toolbar.className = 'para-toolbar';
+    const speakBtn = document.createElement('button'); speakBtn.className = 'speak-btn'; speakBtn.textContent = t('speakParagraph', idx + 1); speakBtn.onclick = () => { speakText(p.de, deDiv); updatePauseButtons(); };
+    const pauseBtn = document.createElement('button'); pauseBtn.className = 'speak-btn pause-speech-btn'; pauseBtn.textContent = t('pause'); pauseBtn.title = t('pauseTitle'); pauseBtn.onclick = () => togglePauseSpeech();
+    const stopBtn = document.createElement('button'); stopBtn.className = 'speak-btn'; stopBtn.textContent = t('stop'); stopBtn.title = t('stopTitle'); stopBtn.onclick = () => { stopSpeech(); updatePauseButtons(); };
+    toolbar.appendChild(speakBtn); toolbar.appendChild(pauseBtn); toolbar.appendChild(stopBtn); card.appendChild(toolbar);
+    const isBoth = textMode === 'both' || textMode === 'both-ru-de';
+    const grid = document.createElement('div'); grid.className = 'para-grid' + (!isBoth ? ' single' : '');
+    const deDiv = document.createElement('div'); deDiv.className = 'para-de'; deDiv.textContent = p.de;
+    const ruDiv = document.createElement('div'); ruDiv.className = 'para-ru'; ruDiv.textContent = p.ru;
+    if (textMode === 'both-ru-de') {
+      ruDiv.style.borderLeft = 'none'; ruDiv.style.paddingLeft = '0';
+      deDiv.style.borderLeft = '1px solid var(--border)'; deDiv.style.paddingLeft = '14px';
+      grid.appendChild(ruDiv); grid.appendChild(deDiv);
+    } else {
+      if (textMode === 'both' || textMode === 'de') grid.appendChild(deDiv);
+      if (textMode === 'both' || textMode === 'ru') grid.appendChild(ruDiv);
+    }
+    card.appendChild(grid);
+    if (p.analysis && textMode !== 'ru') {
+      renderAnalysis(card, p.analysis, 'para::' + idx, null, null, true, t('anText'));
+    }
+    textContainer.appendChild(card);
+  });
+  if (textMode === 'de') applyDeOnlyContent(textContainer);
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    ['vocab', 'text', 'phrases', 'exam'].forEach(name => { const sec = document.getElementById(name + 'Section'); if (sec) sec.classList.toggle('hidden', tab !== name); });
+    if (tab === 'exam') renderExam();
+  };
+});
+document.getElementById('openAllBtn').onclick = () => { getAllItems().forEach(i => openSet.add(i.de)); renderVocab(); };
+document.getElementById('closeAllBtn').onclick = () => { openSet.clear(); renderVocab(); };
+document.querySelectorAll('.vocab-mode-btn').forEach(btn => { btn.onclick = () => { vocabMode = btn.dataset.vmode || 'both'; localStorage.setItem(VOCAB_MODE_KEY, vocabMode); applyVocabMode(); renderVocab(); }; });
+document.getElementById('favFilterBtn').onclick = function() { onlyFav = !onlyFav; this.classList.toggle('active', onlyFav); renderVocab(); };
+document.getElementById('hideLearnedBtn').onclick = function() { hideLearned = !hideLearned; this.classList.toggle('active', hideLearned); renderVocab(); };
+document.getElementById('shuffleBtn').onclick = () => { currentData.forEach(cat => { for (let i = cat.items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cat.items[i], cat.items[j]] = [cat.items[j], cat.items[i]]; } }); renderVocab(); };
+document.getElementById('searchInput').oninput = e => { searchQuery = e.target.value; renderVocab(); };
+document.querySelectorAll('.speed-range').forEach(r => {
+  r.value = String(speechRate);
+  r.oninput = () => applySpeechRate(parseFloat(r.value));
+});
+document.querySelectorAll('.speed-reset').forEach(btn => { btn.onclick = () => applySpeechRate(1); });
+applySpeechRate(speechRate);
+document.querySelectorAll('.text-mode-btn').forEach(btn => {
+  if (btn.dataset.mode === textMode) btn.classList.add('active'); else btn.classList.remove('active');
+  btn.onclick = () => { textMode = btn.dataset.mode; localStorage.setItem(TEXT_MODE_KEY, textMode); document.querySelectorAll('.text-mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderText(); };
+});
+const themeToggle = document.getElementById('themeToggle');
+const langToggle = document.getElementById('langToggle');
+if (localStorage.getItem(THEME_KEY) === 'dark') { document.body.classList.add('dark'); themeToggle.textContent = t('themeLight'); }
+if (themeToggle) themeToggle.onclick = () => { document.body.classList.toggle('dark'); const isDark = document.body.classList.contains('dark'); localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); themeToggle.textContent = isDark ? t('themeLight') : t('themeDark'); };
+if (langToggle) langToggle.onclick = () => { uiLang = uiLang === 'ru' ? 'de' : 'ru'; localStorage.setItem(UI_LANG_KEY, uiLang); applyConfig(); applyUiLang(); renderVocab(); renderText(); renderPhrases(); renderExam(); };
+const pauseSpeechBtn = document.getElementById('pauseSpeechBtn');
+const stopSpeechBtn = document.getElementById('stopSpeechBtn');
+const speakAllTextBtn = document.getElementById('speakAllTextBtn');
+if (pauseSpeechBtn) pauseSpeechBtn.onclick = () => togglePauseSpeech();
+if (stopSpeechBtn) stopSpeechBtn.onclick = () => { stopSpeech(); updatePauseButtons(); };
+if (speakAllTextBtn) speakAllTextBtn.onclick = () => {
+  const items = Array.from(document.querySelectorAll('#textContainer .para-de')).map(el => ({text: (el.getAttribute('data-tts-original') || el.textContent || '').trim(), el})).filter(x => x.text);
+  if (items.length) { speakSequence(items); updatePauseButtons(); }
+};
+
+// Selection translate (text section)
+(() => {
+  const tip = document.getElementById('selTranslate');
+  const btn = document.getElementById('selSpeakBtn');
+  const res = document.getElementById('selResult');
+  const copyBtn = document.getElementById('selCopyBtn');
+  const closeBtn = document.getElementById('selCloseBtn');
+  const deepl = document.getElementById('selDeepL');
+  const google = document.getElementById('selGoogle');
+  const textSection = document.getElementById('textSection');
+  let currentText = '';
+  let translateTimer = null;
+  let translateSeq = 0;
+
+  function hideTip() { translateSeq++; clearTimeout(translateTimer); tip.classList.remove('show'); res.className = 'sel-result muted'; res.textContent=''; currentText=''; }
+  function setLinks(text) {
+    const enc = encodeURIComponent(text);
+    if (detectDir(text) === 'ru') {
+      deepl.href = 'https://www.deepl.com/translator#ru/de/' + enc;
+      google.href = 'https://translate.google.com/?sl=ru&tl=de&text=' + enc + '&op=translate';
+    } else {
+      deepl.href = 'https://www.deepl.com/translator#de/ru/' + enc;
+      google.href = 'https://translate.google.com/?sl=de&tl=ru&text=' + enc + '&op=translate';
+    }
+  }
+  function showTip(rect) {
+    tip.classList.add('show');
+    const top = window.scrollY + rect.bottom + 8;
+    const left = Math.min(window.scrollX + rect.left, window.scrollX + document.documentElement.clientWidth - 440);
+    tip.style.top = Math.max(window.scrollY + 8, top) + 'px';
+    tip.style.left = Math.max(window.scrollX + 8, left) + 'px';
+  }
+  function getSelectionInText() {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+    const text = sel.toString().trim();
+    if (!text || text.length < 2 || text.length > 500) return null;
+    const range = sel.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    const sections = [textSection, document.getElementById('phrasesSection'), document.getElementById('examSection')].filter(Boolean);
+    if (!el || !sections.some(s => s.contains(el))) return null;
+    return { text, rect: range.getBoundingClientRect() };
+  }
+  function handleSelection() {
+    const s = getSelectionInText();
+    if (!s) { hideTip(); return; }
+    if (s.text === currentText && tip.classList.contains('show')) return;
+    currentText = s.text;
+    setLinks(currentText);
+    res.className = 'sel-result muted';
+    res.textContent = '';
+    showTip(s.rect);
+    scheduleTranslate();
+  }
+  document.addEventListener('mouseup', (e) => {
+    if (tip.contains(e.target)) return;
+    setTimeout(handleSelection, 0);
+  });
+  document.addEventListener('keyup', (e) => {
+    if (tip.contains(e.target)) return;
+    if (e.key === 'Escape') { hideTip(); return; }
+    handleSelection();
+  });
+  document.addEventListener('mousedown', (e) => {
+    const secEl = e.target.closest ? e.target.closest('section') : null;
+    if (!tip.contains(e.target) && !(secEl && ['textSection', 'phrasesSection', 'examSection'].includes(secEl.id))) hideTip();
+  });
+  closeBtn.onclick = hideTip;
+  copyBtn.onclick = async () => {
+    if (!currentText) return;
+    try { await navigator.clipboard.writeText(currentText); copyBtn.textContent = t('copied'); setTimeout(()=>copyBtn.textContent=t('copy'), 1200); }
+    catch { copyBtn.textContent = t('copyFail'); setTimeout(()=>copyBtn.textContent=t('copy'), 1200); }
+  };
+  function detectDir(text) {
+    const cyr = (text.match(/[А-Яа-яЁё]/g) || []).length;
+    const lat = (text.match(/[A-Za-zÄÖÜäöüß]/g) || []).length;
+    return cyr > lat ? 'ru' : 'de';
+  }
+  async function translateCurrent(seq) {
+    if (!currentText) return;
+    const text = currentText;
+    const dir = detectDir(text);
+    res.className = 'sel-result muted show';
+    res.textContent = t('translating');
+    try {
+      const pair = dir === 'ru' ? 'ru|de' : 'de|ru';
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + pair + '&mt=1';
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      const translated = data && data.responseData && data.responseData.translatedText ? data.responseData.translatedText : '';
+      if (!translated) throw new Error('empty');
+      if (seq !== translateSeq || text !== currentText) return;
+      const okDir = dir === 'ru' ? /[A-Za-zÄÖÜäöüß]/.test(translated) : /[А-Яа-яЁё]/.test(translated);
+      if (!okDir) throw new Error('wrong-dir');
+      res.className = 'sel-result show';
+      res.textContent = translated;
+    } catch (err) {
+      if (seq !== translateSeq || text !== currentText) return;
+      res.className = 'sel-result show';
+      res.textContent = t('translateFail');
+    }
+  }
+  function scheduleTranslate() {
+    const seq = ++translateSeq;
+    clearTimeout(translateTimer);
+    translateTimer = setTimeout(() => translateCurrent(seq), 350);
+  }
+  btn.onclick = () => {
+    if (!currentText) return;
+    const text = currentText;
+    if (!('speechSynthesis' in window)) { res.className = 'sel-result show'; res.textContent = t('ttsUnsupported'); return; }
+    if (detectDir(text) !== 'ru') { speakText(text); return; }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'ru-RU';
+    utt.rate = speechRate;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const v = voices.find(x => /^ru([-_]|$)/i.test(x.lang || ''));
+    if (v) utt.voice = v;
+    window.speechSynthesis.speak(utt);
+  };
+})();
+
+
+function getExportRows() {
+  const rows = [];
+  (DATA || []).forEach(cat => (cat.items || []).forEach(item => {
+    const front = (item.de || '').replace(/\t/g,' ').replace(/\r?\n/g,' ').trim();
+    const back = (item.ru || '').replace(/\t/g,' ').replace(/\r?\n/g,' ').trim();
+    const ex = (item.ex || '').replace(/\t/g,' ').replace(/\r?\n/g,' ').trim();
+    if (front || back) rows.push([front, back, ex]);
+  }));
+  return rows;
+}
+function toTsv(rows) { return rows.map(r => r.map(c => String(c).replace(/\t/g,' ')).join('\t')).join('\n'); }
+function toCsv(rows) {
+  const esc = s => '"' + String(s).replace(/"/g,'""') + '"';
+  return rows.map(r => r.map(esc).join(',')).join('\n');
+}
+function downloadText(filename, content, mime) {
+  const blob = new Blob([content], {type: mime + ';charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 500);
+}
+(function initExport(){
+  const btn = document.getElementById('exportWordsBtn');
+  const panel = document.getElementById('exportPanel');
+  const close = document.getElementById('exportCloseBtn');
+  const copy = document.getElementById('exportCopyTsvBtn');
+  const tsv = document.getElementById('exportTsvBtn');
+  const csv = document.getElementById('exportCsvBtn');
+  const status = document.getElementById('exportStatus');
+  if(!btn||!panel) return;
+  const showStatus = (msg) => { status.style.display='block'; status.textContent = msg; };
+  btn.onclick = () => { panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; panel.style.flexDirection='column'; status.style.display='none'; };
+  close.onclick = () => { panel.style.display = 'none'; };
+  copy.onclick = async () => {
+    const rows = getExportRows();
+    const text = toTsv(rows.map(r => [r[0], r[1]]));
+    try { await navigator.clipboard.writeText(text); showStatus(t('exportCopied', rows.length)); }
+    catch { showStatus(t('exportCopyFail')); }
+  };
+  tsv.onclick = () => { const rows = getExportRows(); downloadText((CONFIG.storagePrefix||'vocab') + '.tsv', toTsv(rows.map(r=>[r[0],r[1],r[2]])), 'text/tab-separated-values'); showStatus(t('exportDownloaded', rows.length)); };
+  csv.onclick = () => { const rows = getExportRows(); downloadText((CONFIG.storagePrefix||'vocab') + '.csv', toCsv([['Deutsch','Russisch','Beispiel'], ...rows]), 'text/csv'); showStatus(t('exportDownloaded', rows.length)); };
+})();
+
+// ===== Анатомия слова (WORD_STRUCTURES) =====
+let structureOpenSet = new Set();
+function structureBaseKey(s) {
+  let b = (s || '').split(/[,(/]/)[0].trim().toLowerCase();
+  b = b.replace(/^(der|die|das|den|ein|eine|einen|einem|einer|eines|sich)\s+/, '');
+  b = b.replace(/^(der|die|das|den|ein|eine|einen|einem|einer|eines|sich)\s+/, '');
+  return b.split(/\s+/)[0] || b;
+}
+function getWordStructure(it) {
+  if (typeof WORD_STRUCTURES === 'undefined' || !WORD_STRUCTURES) return null;
+  return WORD_STRUCTURES[structureBaseKey(it.speak || it.de)] || null;
+}
+function renderStructure(target, st, sKey, compact) {
+  const open = structureOpenSet.has(sKey);
+  const btn = document.createElement('button');
+  btn.className = compact ? 'analysis-btn-sm' : 'analysis-btn';
+  btn.innerHTML = open ? '<span class="chev">▴</span><span>' + t('anatomyHide') + '</span>' : '<span class="chev">▾</span><span>' + t('anatomyShow') + '</span>';
+  btn.onclick = (e) => { e.stopPropagation(); if (structureOpenSet.has(sKey)) structureOpenSet.delete(sKey); else structureOpenSet.add(sKey); renderVocab(); };
+  target.appendChild(btn);
+  if (!open) return;
+  const box = document.createElement('div'); box.className = 'structure-block';
+  if (st.note) { const intro = document.createElement('div'); intro.className = 'analysis-note'; intro.textContent = st.note; box.appendChild(intro); }
+  function addSection(label, list, isParts) {
+    if (!list || !list.length) return;
+    const sec = document.createElement('div');
+    const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = label;
+    const ul = document.createElement('ul'); ul.className = 'analysis-list';
+    list.forEach(p => {
+      const li = document.createElement('li');
+      const row = document.createElement('div'); row.className = 'analysis-word-row';
+      const left = document.createElement('div');
+      const name = document.createElement('span'); name.className = 'analysis-word'; name.textContent = p.de;
+      left.appendChild(name);
+      row.appendChild(left);
+      const speakBtn = document.createElement('button'); speakBtn.className = 'speak-btn-sm'; speakBtn.textContent = '🔊'; speakBtn.title = t('speak');
+      speakBtn.onclick = () => speakText(p.speak || (p.de || '').split(/[,(]/)[0].replace(/\(.*?\)/g, '').trim());
+      row.appendChild(speakBtn);
+      li.appendChild(row);
+      const noteParts = [];
+      if (p.ru) noteParts.push(p.ru);
+      if (p.note) noteParts.push(p.note);
+      if (noteParts.length) { const note = document.createElement('div'); note.className = 'analysis-note'; note.textContent = noteParts.join(' — '); li.appendChild(note); }
+      ul.appendChild(li);
+    });
+    sec.appendChild(lab); sec.appendChild(ul); box.appendChild(sec);
+  }
+  addSection(t('structureParts'), st.parts, true);
+  addSection(t('structureFamily'), st.family, false);
+  target.appendChild(box);
+}
+
+// ===== Фразы: авто-генерация из PARAGRAPHS и примеров карточек =====
+const PHRASE_MODE_KEY = CONFIG.storagePrefix + '_phrase_mode';
+const PHRASE_SOURCE_KEY = CONFIG.storagePrefix + '_phrase_source';
+let phraseMode = localStorage.getItem(PHRASE_MODE_KEY) || 'de';
+let phraseSource = localStorage.getItem(PHRASE_SOURCE_KEY) || 'all';
+let phraseRevealSet = new Set();
+let phraseOrderState = null;
+const PHRASE_LEARNED_KEY = CONFIG.storagePrefix + '_phrase_learned';
+const PHRASE_HIDE_LEARNED_KEY = CONFIG.storagePrefix + '_phrase_hide_learned';
+let phraseLearnedSet = new Set(JSON.parse(localStorage.getItem(PHRASE_LEARNED_KEY) || '[]'));
+let phraseHideLearned = localStorage.getItem(PHRASE_HIDE_LEARNED_KEY) === '1';
+function savePhraseLearned() { localStorage.setItem(PHRASE_LEARNED_KEY, JSON.stringify([...phraseLearnedSet])); }
+const PHRASE_FAV_KEY = CONFIG.storagePrefix + '_phrase_fav';
+const PHRASE_FAV_ONLY_KEY = CONFIG.storagePrefix + '_phrase_fav_only';
+let phraseFavSet = new Set(JSON.parse(localStorage.getItem(PHRASE_FAV_KEY) || '[]'));
+let phraseFavOnly = localStorage.getItem(PHRASE_FAV_ONLY_KEY) === '1';
+function savePhraseFav() { localStorage.setItem(PHRASE_FAV_KEY, JSON.stringify([...phraseFavSet])); }
+function splitSentences(text) {
+  const out = [];
+  let start = 0;
+  const t = text || '';
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c !== '.' && c !== '!' && c !== '?' && c !== '…') continue;
+    let j = i + 1;
+    while (j < t.length && /["'»”’“)\]]/.test(t[j])) j++;
+    if (j < t.length && !/\s/.test(t[j]) && !/[\p{Lu}]/u.test(t[j])) continue;
+    let k = j;
+    while (k < t.length && /\s/.test(t[k])) k++;
+    if (k < t.length && !/[\p{Lu}0-9]/u.test(t[k]) && !/["„«]/.test(t[k])) continue;
+    if (c === '.') {
+      const tail = t.slice(start, i).trimEnd();
+      const lastWord = (tail.split(/\s+/).pop() || '');
+      if (lastWord.length <= 1 || /^\d{1,2}$/.test(lastWord) || /^(dr|bzw|etc|ca|evtl|inkl|usw|bspw)$/i.test(lastWord)) continue;
+    }
+    const piece = t.slice(start, j).trim();
+    if (piece) out.push(piece);
+    start = j;
+    i = j - 1;
+  }
+  const rest = t.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+function phraseWordInSentence(lemmaStr, sentence) {
+  const norm = s => (s || '').toLowerCase().replace(/[ä]/g, 'ae').replace(/[ö]/g, 'oe').replace(/[ü]/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+  const base = norm((lemmaStr || '').split(/[,(\/]/)[0]);
+  if (!base) return false;
+  const sent = norm(sentence);
+  if (sent.includes(base)) return true;
+  return base.length >= 6 && sent.includes(base.slice(0, 5));
+}
+function phraseVariantsFor(de) {
+  const map = (typeof PHRASE_VARIANTS !== 'undefined' && PHRASE_VARIANTS) || {};
+  if (!de) return [];
+  if (Array.isArray(map[de])) return map[de];
+  if (!phraseVariantsFor._idx) {
+    phraseVariantsFor._idx = {};
+    Object.keys(map).forEach(k => { phraseVariantsFor._idx[String(k).trim().replace(/\s+/g, ' ')] = map[k]; });
+  }
+  const key = String(de).trim().replace(/\s+/g, ' ');
+  return Array.isArray(phraseVariantsFor._idx[key]) ? phraseVariantsFor._idx[key] : [];
+}
+function buildPhrases() {
+  const out = [];
+  (PARAGRAPHS || []).forEach((p, pi) => {
+    const deS = splitSentences(p.de || '');
+    const ruS = splitSentences(p.ru || '');
+    const n = Math.max(deS.length, ruS.length);
+    for (let i = 0; i < n; i++) {
+      const de = deS[i] || '', ru = ruS[i] || '';
+      if (!de && !ru) continue;
+      if (de.length > 340 || (de && de.length < 8)) continue; // обрывки и сверхдлинные предложения из транскриптов не годятся для тренировки
+      let analysis = null;
+      if (p.analysis && de) {
+        const words = (p.analysis.words || []).filter(w => phraseWordInSentence(w.de, de));
+        if (words.length) analysis = { words: words, grammar: [] };
+      }
+      out.push({ key: 'para:' + pi + ':' + i, de: de, ru: ru, source: 'text', sourceLabel: t('srcText', pi + 1), analysis: analysis, variants: phraseVariantsFor(de) });
+    }
+  });
+  getAllItems().forEach((item, ii) => {
+    const pushEx = (ex, tr, rootLabel, analysis, sub) => {
+      if (!ex) return;
+      const deS = splitSentences(ex);
+      const ruS = tr ? splitSentences(tr) : [];
+      const aligned = ruS.length === deS.length && deS.length > 0;
+      deS.forEach((de, si) => {
+        const ru = aligned ? ruS[si] : (si === 0 ? (tr || '') : '');
+        let a = null;
+        if (analysis) {
+          a = Object.assign({}, analysis);
+          if (aligned) delete a.translation; // перевод фразы уже показан карточкой
+          else if (tr) a.translation = tr;
+        }
+        out.push({ key: 'card:' + ii + ':' + sub + ':' + si, de: de, ru: ru || '', source: 'cards', sourceLabel: rootLabel, analysis: (a && ((a.words && a.words.length) || (a.grammar && a.grammar.length) || a.translation)) ? a : null, variants: phraseVariantsFor(de) });
+      });
+    };
+    pushEx(item.ex, item.analysis && item.analysis.translation, t('srcCard', (item.speak || item.de)), item.analysis, 'ex');
+    (item.synonyms || []).forEach((syn, si) => {
+      if (syn.ex) pushEx(syn.ex, syn.analysis && syn.analysis.translation, t('srcSyn', (syn.speak || syn.de)), syn.analysis, 'syn' + si);
+    });
+  });
+  (EXTRA_PHRASES || []).forEach((ph, i) => {
+    if (!ph.de) return;
+    out.push({ key: 'extra:' + i, de: ph.de, ru: ph.ru || '', source: 'extra', sourceLabel: t('srcExtra'), analysis: ph.analysis || null, variants: phraseVariantsFor(ph.de) });
+  });
+  return out;
+}
+function getOrderedPhrases() {
+  const list = buildPhrases().filter(p => phraseSource === 'all' || p.source === phraseSource);
+  const forKey = phraseSource + ':' + list.map(p => p.key).join('|');
+  if (!phraseOrderState || phraseOrderState.forKey !== forKey) {
+    phraseOrderState = { forKey: forKey, order: list.map(p => p.key) };
+  }
+  const byKey = {};
+  list.forEach(p => { byKey[p.key] = p; });
+  return phraseOrderState.order.map(k => byKey[k]).filter(Boolean);
+}
+function renderPhrases() {
+  const container = document.getElementById('phraseContainer');
+  if (!container) return;
+  clearTtsHighlight();
+  container.innerHTML = '';
+  document.querySelectorAll('.phrase-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.phraseMode === phraseMode));
+  document.querySelectorAll('.phrase-source-btn').forEach(b => b.classList.toggle('active', b.dataset.phraseSource === phraseSource));
+  const hideBtn = document.getElementById('phraseHideLearnedBtn');
+  if (hideBtn) hideBtn.classList.toggle('active', phraseHideLearned);
+  const favOnlyBtn = document.getElementById('phraseFavOnlyBtn');
+  if (favOnlyBtn) favOnlyBtn.classList.toggle('active', phraseFavOnly);
+  const allPhrases = getOrderedPhrases();
+  let phrases = phraseHideLearned ? allPhrases.filter(p => !phraseLearnedSet.has(p.key)) : allPhrases;
+  if (phraseFavOnly) phrases = phrases.filter(p => phraseFavSet.has(p.key));
+  const statsEl = document.getElementById('phraseStats');
+  if (statsEl) statsEl.textContent = t('phraseStats', phrases.length, allPhrases.filter(p => phraseLearnedSet.has(p.key)).length, allPhrases.length, allPhrases.filter(p => phraseFavSet.has(p.key)).length);
+  if (!phrases.length) {
+    const empty = document.createElement('div'); empty.className = 'paragraph-card';
+    empty.textContent = phraseFavOnly && !allPhrases.some(p => phraseFavSet.has(p.key)) ? t('phraseEmptyFav') : (allPhrases.length && phraseHideLearned ? t('phraseEmptyLearned') : t('phraseEmpty'));
+    container.appendChild(empty);
+    return;
+  }
+  phrases.forEach(p => {
+    const revealed = phraseRevealSet.has(p.key);
+    const isLearned = phraseLearnedSet.has(p.key);
+    const card = document.createElement('div'); card.className = 'paragraph-card phrase-card' + (isLearned ? ' phrase-learned' : '');
+    let deEl = null;
+    const head = document.createElement('div'); head.className = 'phrase-head';
+    const src = document.createElement('span'); src.className = 'phrase-source' + (p.source === 'extra' ? ' phrase-source-extra' : '');
+    src.textContent = p.sourceLabel;
+    head.appendChild(src);
+    const actions = document.createElement('div'); actions.className = 'phrase-head-actions';
+    const isFav = phraseFavSet.has(p.key);
+    const favBtn = document.createElement('button'); favBtn.className = 'icon-btn fav' + (isFav ? ' active' : '');
+    favBtn.title = isFav ? t('favRemove') : t('favAdd'); favBtn.textContent = isFav ? '★' : '☆';
+    favBtn.onclick = (e) => { e.stopPropagation(); if (phraseFavSet.has(p.key)) phraseFavSet.delete(p.key); else phraseFavSet.add(p.key); savePhraseFav(); renderPhrases(); };
+    actions.appendChild(favBtn);
+    const learnedBtn = document.createElement('button'); learnedBtn.className = 'icon-btn check' + (isLearned ? ' active' : '');
+    learnedBtn.title = isLearned ? t('learnedRemove') : t('learnedAdd'); learnedBtn.textContent = '✓';
+    learnedBtn.onclick = (e) => { e.stopPropagation(); if (phraseLearnedSet.has(p.key)) phraseLearnedSet.delete(p.key); else phraseLearnedSet.add(p.key); savePhraseLearned(); renderPhrases(); };
+    actions.appendChild(learnedBtn);
+    const showDe = p.de && (phraseMode === 'de' || phraseMode === 'both' || revealed);
+    const showRu = p.ru && (phraseMode === 'both' || phraseMode === 'ru' || revealed);
+    if (showDe) {
+      const speakBtn = document.createElement('button'); speakBtn.className = 'speak-btn-sm'; speakBtn.textContent = '🔊'; speakBtn.title = t('speakPhrase');
+      speakBtn.onclick = () => { if (deEl) speakText(p.de, deEl); };
+      actions.appendChild(speakBtn);
+    }
+    head.appendChild(actions);
+    card.appendChild(head);
+    if (showDe) {
+      deEl = document.createElement('div'); deEl.className = 'phrase-de'; deEl.textContent = p.de;
+      card.appendChild(deEl);
+    }
+    if (showRu) {
+      const ruEl = document.createElement('div'); ruEl.className = 'phrase-ru'; ruEl.textContent = p.ru;
+      card.appendChild(ruEl);
+    }
+    const pVariants = Array.isArray(p.variants) ? p.variants : [];
+    const showVariants = pVariants.length && showDe && (phraseMode === 'both' || revealed);
+    if (showVariants) {
+      const vBox = document.createElement('div'); vBox.className = 'phrase-variants';
+      const vTitle = document.createElement('div'); vTitle.className = 'phrase-variants-title'; vTitle.textContent = t('otherVariants');
+      vBox.appendChild(vTitle);
+      pVariants.forEach(v => {
+        const row = document.createElement('div'); row.className = 'phrase-variant';
+        const txt = document.createElement('span'); txt.className = 'phrase-variant-text'; txt.textContent = v;
+        row.appendChild(txt);
+        const sb = document.createElement('button'); sb.className = 'speak-btn-sm'; sb.textContent = '🔊'; sb.title = t('speakVariant');
+        sb.onclick = () => speakText(v, txt);
+        row.appendChild(sb);
+        vBox.appendChild(row);
+      });
+      card.appendChild(vBox);
+    }
+    if (phraseMode === 'ru' && p.de && !revealed) {
+      const hint = document.createElement('div'); hint.className = 'phrase-hint'; hint.textContent = t('phraseHint');
+      card.appendChild(hint);
+    }
+    if (phraseMode === 'de' && p.de) {
+      const b = document.createElement('button'); b.className = 'analysis-btn-sm';
+      b.innerHTML = revealed ? '<span class="chev">▴</span><span>'+t('hideTranslation')+'</span>' : '<span class="chev">▾</span><span>'+t('showTranslation')+'</span>';
+      b.onclick = () => { if (revealed) phraseRevealSet.delete(p.key); else phraseRevealSet.add(p.key); renderPhrases(); };
+      card.appendChild(b);
+    }
+    if (phraseMode === 'ru' && p.de) {
+      const b = document.createElement('button'); b.className = 'analysis-btn-sm';
+      b.innerHTML = revealed ? '<span class="chev">▴</span><span>'+t('hideGerman')+'</span>' : '<span class="chev">▾</span><span>'+t('showGerman')+'</span>';
+      b.onclick = () => { if (revealed) phraseRevealSet.delete(p.key); else phraseRevealSet.add(p.key); renderPhrases(); };
+      card.appendChild(b);
+    }
+    if (p.analysis) {
+      renderAnalysis(card, p.analysis, 'phrase::' + p.key, null, null, true, t('anPhrase'));
+    }
+    container.appendChild(card);
+  });
+  if (phraseMode === 'de') applyDeOnlyContent(container);
+}
+document.querySelectorAll('.phrase-mode-btn').forEach(btn => {
+  btn.onclick = () => { phraseMode = btn.dataset.phraseMode; localStorage.setItem(PHRASE_MODE_KEY, phraseMode); phraseRevealSet.clear(); renderPhrases(); };
+});
+document.querySelectorAll('.phrase-source-btn').forEach(btn => {
+  btn.onclick = () => { phraseSource = btn.dataset.phraseSource; localStorage.setItem(PHRASE_SOURCE_KEY, phraseSource); phraseOrderState = null; renderPhrases(); };
+});
+const phraseShuffleBtn = document.getElementById('phraseShuffleBtn');
+if (phraseShuffleBtn) phraseShuffleBtn.onclick = () => {
+  if (phraseOrderState) {
+    const a = phraseOrderState.order.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+    phraseOrderState.order = a;
+  }
+  renderPhrases();
+};
+const phrasesSpeakAllBtn = document.getElementById('phrasesSpeakAllBtn');
+if (phrasesSpeakAllBtn) phrasesSpeakAllBtn.onclick = () => {
+  const items = Array.from(document.querySelectorAll('#phraseContainer .phrase-de')).map(el => ({ text: (el.getAttribute('data-tts-original') || el.textContent || '').trim(), el })).filter(x => x.text);
+  if (items.length) { speakSequence(items); updatePauseButtons(); }
+};
+const phrasesPauseBtn = document.getElementById('phrasesPauseBtn');
+if (phrasesPauseBtn) phrasesPauseBtn.onclick = () => togglePauseSpeech();
+const phrasesStopBtn = document.getElementById('phrasesStopBtn');
+if (phrasesStopBtn) phrasesStopBtn.onclick = () => { stopSpeech(); updatePauseButtons(); };
+const phraseHideLearnedBtn = document.getElementById('phraseHideLearnedBtn');
+if (phraseHideLearnedBtn) phraseHideLearnedBtn.onclick = () => { phraseHideLearned = !phraseHideLearned; localStorage.setItem(PHRASE_HIDE_LEARNED_KEY, phraseHideLearned ? '1' : '0'); renderPhrases(); };
+const phraseFavOnlyBtn = document.getElementById('phraseFavOnlyBtn');
+if (phraseFavOnlyBtn) phraseFavOnlyBtn.onclick = () => { phraseFavOnly = !phraseFavOnly; localStorage.setItem(PHRASE_FAV_ONLY_KEY, phraseFavOnly ? '1' : '0'); renderPhrases(); };
+const phraseExpandAllBtn = document.getElementById('phraseExpandAllBtn');
+if (phraseExpandAllBtn) phraseExpandAllBtn.onclick = () => {
+  const allPhrases = buildPhrases();
+  let phrases = phraseHideLearned ? allPhrases.filter(p => !phraseLearnedSet.has(p.key)) : allPhrases;
+  if (phraseFavOnly) phrases = phrases.filter(p => phraseFavSet.has(p.key));
+  phrases.forEach(p => { phraseRevealSet.add(p.key); if (p.analysis) analysisOpenSet.add('phrase::' + p.key); });
+  renderPhrases();
+};
+const phraseCollapseAllBtn = document.getElementById('phraseCollapseAllBtn');
+if (phraseCollapseAllBtn) phraseCollapseAllBtn.onclick = () => {
+  phraseRevealSet.clear();
+  Array.from(analysisOpenSet).forEach(k => { if (k.indexOf('phrase::') === 0) analysisOpenSet.delete(k); });
+  renderPhrases();
+};
+
+// ===== Экзамен Goethe: темы устной части (EXAM_TOPICS) =====
+function findItemByWord(w) {
+  if (!w) return null;
+  const wordStr = (typeof w === 'string') ? w : (w.speak || w.de || '');
+  const key = structureBaseKey(wordStr);
+  if (!key) return null;
+  return getAllItems().find(it => structureBaseKey(it.speak || it.de) === key) || null;
+}
+function openExamCard(item) {
+  if (!item) return;
+  searchQuery = '';
+  onlyFav = false;
+  hideLearned = false;
+  const favBtnEl = document.getElementById('favFilterBtn'); if (favBtnEl) favBtnEl.classList.remove('active');
+  const hideBtnEl = document.getElementById('hideLearnedBtn'); if (hideBtnEl) hideBtnEl.classList.remove('active');
+  const searchInputEl = document.getElementById('searchInput'); if (searchInputEl) searchInputEl.value = '';
+  openSet.add(item.de);
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'vocab'));
+  ['vocab', 'text', 'phrases', 'exam'].forEach(name => { const sec = document.getElementById(name + 'Section'); if (sec) sec.classList.toggle('hidden', name !== 'vocab'); });
+  renderVocab();
+  try {
+    const container = document.getElementById('vocabContainer');
+    const deWordEls = container && container.querySelectorAll ? Array.from(container.querySelectorAll('.de-word')) : [];
+    const deEl = deWordEls.find(e => e.textContent === item.de);
+    const cardEl = deEl && deEl.closest ? (deEl.closest('.card') || deEl) : deEl;
+    if (cardEl && cardEl.scrollIntoView) {
+      cardEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      cardEl.style.outline = '2px solid var(--accent)';
+      setTimeout(() => { cardEl.style.outline = ''; }, 1800);
+    }
+  } catch (e) {}
+}
+const EXAM_CLOSED_KEY = CONFIG.storagePrefix + '_exam_closed';
+const EXAM_MODE_KEY = CONFIG.storagePrefix + '_exam_mode';
+let examMode = localStorage.getItem(EXAM_MODE_KEY) || 'both';
+let examClosedSet = new Set();
+{
+  const savedExamClosed = localStorage.getItem(EXAM_CLOSED_KEY);
+  if (savedExamClosed === null) {
+    // По умолчанию темы свёрнуты; как только пользователь что-то развернёт/свернёт — состояние сохранится.
+    ((typeof EXAM_TOPICS !== 'undefined' && EXAM_TOPICS) || []).forEach(t => examClosedSet.add(t.title));
+  } else {
+    examClosedSet = new Set(JSON.parse(savedExamClosed || '[]'));
+  }
+}
+function saveExamClosed() { localStorage.setItem(EXAM_CLOSED_KEY, JSON.stringify([...examClosedSet])); }
+function toggleExamTopic(title) { if (examClosedSet.has(title)) examClosedSet.delete(title); else examClosedSet.add(title); saveExamClosed(); renderExam(); }
+function renderExam() {
+  const container = document.getElementById('examContainer');
+  if (!container) return;
+  const topics = (typeof EXAM_TOPICS !== 'undefined' && EXAM_TOPICS) || [];
+  container.innerHTML = '';
+  document.querySelectorAll('.exam-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.emode === examMode));
+  if (!topics.length) {
+    const empty = document.createElement('div'); empty.className = 'paragraph-card';
+    empty.textContent = t('examEmpty');
+    container.appendChild(empty);
+    return;
+  }
+  topics.forEach((topic, idx) => {
+    const collapsed = examClosedSet.has(topic.title);
+    const card = document.createElement('div'); card.className = 'paragraph-card exam-card' + (collapsed ? ' exam-closed' : '');
+    const head = document.createElement('div'); head.className = 'exam-card-head';
+    head.title = collapsed ? t('expandTopic') : t('collapseTopic');
+    const headText = document.createElement('div');
+    const fmt = document.createElement('span'); fmt.className = 'exam-format';
+    fmt.textContent = topic.format === 'Diskussion' ? t('fmtDiskussion') : (topic.format === 'Gemeinsam planen' ? t('fmtPlanen') : t('fmtPraesentation'));
+    headText.appendChild(fmt);
+    const titleRow = document.createElement('div'); titleRow.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;' + (collapsed ? '' : 'margin-bottom:10px;');
+    const title = document.createElement('h3'); title.textContent = topic.title; title.style.margin = '0';
+    titleRow.appendChild(title);
+    const speakTopicBtn = document.createElement('button'); speakTopicBtn.className = 'speak-btn-sm'; speakTopicBtn.textContent = '🔊'; speakTopicBtn.title = t('speakTopic');
+    speakTopicBtn.onclick = (e) => { e.stopPropagation(); speakText(topic.title); };
+    titleRow.appendChild(speakTopicBtn);
+    headText.appendChild(titleRow);
+    head.appendChild(headText);
+    const chev = document.createElement('span'); chev.className = 'exam-chev'; chev.textContent = collapsed ? '▸' : '▾';
+    head.appendChild(chev);
+    head.onclick = () => toggleExamTopic(topic.title);
+    card.appendChild(head);
+    if (!collapsed) {
+      const body = document.createElement('div'); body.className = 'exam-card-body';
+      if (topic.format === 'Diskussion' && topic.tip && !(examMode === 'de' && /[А-Яа-яЁё]/.test(topic.tip))) { const tip = document.createElement('div'); tip.className = 'analysis-note'; tip.textContent = topic.tip; body.appendChild(tip); }
+      if (topic.ideas && topic.ideas.length) {
+        const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = t('examIdeas');
+        body.appendChild(lab);
+        const ul = document.createElement('ul'); ul.className = 'analysis-list';
+        topic.ideas.forEach(idea => {
+          const li = document.createElement('li');
+          if (typeof idea === 'string') {
+            if (examMode === 'de' && /[А-Яа-яЁё]/.test(idea)) return;
+            li.textContent = idea;
+          } else {
+            if (examMode === 'de' && !idea.de) return;
+            const de = document.createElement('span'); de.textContent = idea.de; li.appendChild(de);
+            if (idea.ru && examMode !== 'de') { const ru = document.createElement('span'); ru.className = 'phrase-ru'; ru.textContent = ' — ' + idea.ru; li.appendChild(ru); }
+          }
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      if (topic.words && topic.words.length) {
+        const lab = document.createElement('div'); lab.className = 'analysis-label'; lab.textContent = t('examWords');
+        body.appendChild(lab);
+        const ul = document.createElement('ul'); ul.className = 'analysis-list';
+        topic.words.forEach(w => {
+          const li = document.createElement('li');
+          const row = document.createElement('div'); row.className = 'analysis-word-row';
+          const left = document.createElement('div');
+          const name = document.createElement('span'); name.className = 'analysis-word'; name.textContent = (typeof w === 'string' ? w : w.de);
+          left.appendChild(name);
+          const wObj = (typeof w === 'string') ? null : w;
+          if (wObj && wObj.level) { const lv = document.createElement('span'); lv.className = 'analysis-level'; lv.textContent = wObj.level; left.appendChild(lv); }
+          row.appendChild(left);
+          const actions = document.createElement('div'); actions.className = 'exam-word-actions';
+          const speakBtn = document.createElement('button'); speakBtn.className = 'speak-btn-sm'; speakBtn.textContent = '🔊'; speakBtn.title = t('speak');
+          speakBtn.onclick = () => speakText((wObj ? (wObj.speak || wObj.de) : w).split(/[,(]/)[0].replace(/\(.*?\)/g, '').trim());
+          actions.appendChild(speakBtn);
+          row.appendChild(actions);
+          li.appendChild(row);
+          if (wObj && wObj.note && !(examMode === 'de' && /[А-Яа-яЁё]/.test(wObj.note))) { const note = document.createElement('div'); note.className = 'analysis-note'; note.textContent = wObj.note; li.appendChild(note); }
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      card.appendChild(body);
+    }
+    container.appendChild(card);
+  });
+}
+
+const examExpandAllBtn = document.getElementById('examExpandAllBtn');
+if (examExpandAllBtn) examExpandAllBtn.onclick = () => { examClosedSet.clear(); saveExamClosed(); renderExam(); };
+const examCollapseAllBtn = document.getElementById('examCollapseAllBtn');
+if (examCollapseAllBtn) examCollapseAllBtn.onclick = () => { ((typeof EXAM_TOPICS !== 'undefined' && EXAM_TOPICS) || []).forEach(t => examClosedSet.add(t.title)); saveExamClosed(); renderExam(); };
+document.querySelectorAll('.exam-mode-btn').forEach(btn => { btn.onclick = () => { examMode = btn.dataset.emode || 'both'; localStorage.setItem(EXAM_MODE_KEY, examMode); renderExam(); }; });
+applyConfig(); applyUiLang(); renderVocab(); renderText(); renderPhrases(); renderExam();
+
+
+</script>
+</body>
+</html>

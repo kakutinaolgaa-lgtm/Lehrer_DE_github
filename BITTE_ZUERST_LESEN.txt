@@ -1,0 +1,17 @@
+Lehrkräfte-Paket Deutsch B2
+============================
+
+1. Bitte zuerst die Datei  00_Start.html  mit einem Doppelklick öffnen.
+   Sie öffnet sich im Browser (Chrome, Edge oder Firefox) – ohne Installation.
+
+2. Auf der Startseite finden Sie:
+   - den Leitfaden für Lehrkräfte (zuerst lesen),
+   - den Unterrichtsplan (4 Wochen, 12 Lektionen),
+   - den Bewertungsbogen (zum Ausdrucken),
+   - die Modelltexte und Satzschablonen (alle 30 Themen),
+   - alle Materialien: 10 B2-Kapitel, 10 IT-Videos, Sprechen-Trainer.
+
+3. Das Lehrbuch "Aspekte neu B2" liegt separat bei.
+
+In diesem Paket gibt es keine Markdown-Dateien. Alle Dokumente sind HTML.
+Bitte den Ordner "Lehrer_DE" immer vollständig kopieren, damit alle Links funktionieren.
