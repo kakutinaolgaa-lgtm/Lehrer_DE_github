@@ -11,7 +11,9 @@ Lehrkräfte-Paket Deutsch B2
    - die Modelltexte und Satzschablonen (alle 30 Themen),
    - alle Materialien: 10 B2-Kapitel, 10 IT-Videos, Sprechen-Trainer.
 
-3. Das Lehrbuch "Aspekte neu B2" liegt separat bei.
+3. Russische Fassung:  ru/index.html   (auf jeder Seite oben rechts: RU / DE)
+
+4. Das Lehrbuch "Aspekte neu B2" liegt separat bei.
 
 In diesem Paket gibt es keine Markdown-Dateien. Alle Dokumente sind HTML.
 Bitte den Ordner "Lehrer_DE" immer vollständig kopieren, damit alle Links funktionieren.

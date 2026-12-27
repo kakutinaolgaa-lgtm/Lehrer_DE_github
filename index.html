@@ -23,6 +23,8 @@ a:hover{text-decoration:underline}
 .nav a.active{background:var(--accent-soft);color:var(--accent)}
 .print-btn{margin-left:6px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
 .print-btn:hover{background:#f3f6f9}
+.lang-btn{margin-left:6px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--accent);font:inherit;font-size:13.5px;font-weight:750;cursor:pointer;text-decoration:none;white-space:nowrap}
+.lang-btn:hover{background:var(--accent-soft);text-decoration:none}
 .page{max-width:1040px;margin:0 auto;padding:30px 20px 70px}
 .page.wide{max-width:1120px}
 .doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 44px 44px}
@@ -105,7 +107,7 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 </style>
 </head>
 <body>
-<div class="topbar no-print"><div class="topbar-in"><a class="brand" href="00_Start.html"><span class="logo">B2</span><span>Deutsch B2 · Lehrkräfte-Paket</span></a><nav class="nav" aria-label="Hauptnavigation"><a href="00_Start.html" class="active" aria-current="page">Start</a><a href="01_Leitfaden.html">Leitfaden</a><a href="02_Stundenplan.html">Unterrichtsplan</a><a href="03_Bewertungsbogen.html">Bewertungsbogen</a><a href="04_Sprechen_Modelltexte.html">Modelltexte</a></nav><button class="print-btn" type="button" onclick="window.print()" title="Seite drucken">Drucken</button></div></div>
+<div class="topbar no-print"><div class="topbar-in"><a class="brand" href="00_Start.html"><span class="logo">B2</span><span>Deutsch B2 · Lehrkräfte-Paket</span></a><nav class="nav" aria-label="Hauptnavigation"><a href="00_Start.html" class="active" aria-current="page">Start</a><a href="01_Leitfaden.html">Leitfaden</a><a href="02_Stundenplan.html">Unterrichtsplan</a><a href="03_Bewertungsbogen.html">Bewertungsbogen</a><a href="04_Sprechen_Modelltexte.html">Modelltexte</a></nav><a class="lang-btn" href="ru/index.html" hreflang="ru" title="Russische Oberfläche">RU</a><button class="print-btn" type="button" onclick="window.print()" title="Seite drucken">Drucken</button></div></div>
 <main class="page wide">
 
 <section class="hero">
@@ -121,28 +123,28 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 
 <h2 class="sec">In drei Schritten starten</h2>
 <div class="steps">
-  <div class="step"><span class="step-num">1</span><div><b>Leitfaden lesen <small>· ca. 10 Min.</small></b><p>Wie die Materialien aufgebaut sind, wie Sie auf „Nur Deutsch“ umstellen und wie eine Lektion abläuft.</p><a href="01_Leitfaden.html">Leitfaden öffnen →</a></div></div>
-  <div class="step"><span class="step-num">2</span><div><b>Unterrichtsplan ansehen <small>· 4 Wochen</small></b><p>12 Lektionen mit allen 30 Themen, Grammatik-Fokus und Hausaufgaben. Die Kapitel folgen dem Lehrbuch Aspekte neu B2.</p><a href="02_Stundenplan.html">Unterrichtsplan öffnen →</a></div></div>
-  <div class="step"><span class="step-num">3</span><div><b>Material öffnen und loslegen <small>· jederzeit</small></b><p>Zum Beispiel den Sprechen-Trainer oder das B2-Kapitel 1. Die Materialien öffnen sich in einem neuen Tab.</p><a href="Material/Sprechen/Sprechen_Trainer.html" target="_blank" rel="noopener">Sprechen-Trainer öffnen →</a></div></div>
+<div class="step"><span class="step-num">1</span><div><b>Leitfaden lesen <small>· ca. 10 Min.</small></b><p>Wie die Materialien aufgebaut sind, wie Sie auf „Nur Deutsch“ umstellen und wie eine Lektion abläuft.</p><a href="01_Leitfaden.html">Leitfaden öffnen →</a></div></div>
+<div class="step"><span class="step-num">2</span><div><b>Unterrichtsplan ansehen <small>· 4 Wochen</small></b><p>12 Lektionen mit allen 30 Themen: Sprechpraxis im Unterricht, empfohlene und zusätzliche Hausaufgaben. Die Kapitel folgen dem Lehrbuch Aspekte neu B2.</p><a href="02_Stundenplan.html">Unterrichtsplan öffnen →</a></div></div>
+<div class="step"><span class="step-num">3</span><div><b>Material öffnen und loslegen <small>· jederzeit</small></b><p>Zum Beispiel den Sprechen-Trainer oder das B2-Kapitel 1. Die Materialien öffnen sich in einem neuen Tab.</p><a href="Material/Sprechen/Sprechen_Trainer.html" target="_blank" rel="noopener">Sprechen-Trainer öffnen →</a></div></div>
 </div>
 
 <h2 class="sec">Die vier Lehrkraft-Dokumente</h2>
 <div class="cards">
 <a class="doc-card" href="01_Leitfaden.html"><span class="doc-kicker">01 · Zuerst lesen</span><h3>Leitfaden für Lehrkräfte</h3><p>Lernprofil, Aufbau des Pakets, Bedienung der HTML-Seiten, „Nur Deutsch“, Unterrichtsideen. Ca. 10 Minuten Lesezeit.</p><span class="go">Öffnen →</span></a>
-<a class="doc-card" href="02_Stundenplan.html"><span class="doc-kicker">02 · Planung</span><h3>Unterrichtsplan</h3><p>4 Wochen · 12 Lektionen · 30 Themen: Ablauf jeder Lektion, Grammatik-Fokus, Hausaufgaben, Prüfungssimulation.</p><span class="go">Öffnen →</span></a>
+<a class="doc-card" href="02_Stundenplan.html"><span class="doc-kicker">02 · Planung</span><h3>Unterrichtsplan</h3><p>4 Wochen · 12 Lektionen · 30 Themen: Sprechpraxis im Unterricht, empfohlene und zusätzliche Hausaufgaben, Prüfungssimulation.</p><span class="go">Öffnen →</span></a>
 <a class="doc-card" href="03_Bewertungsbogen.html"><span class="doc-kicker">03 · Rückmeldung</span><h3>Bewertungsbogen &amp; Fortschritt</h3><p>Rückmeldung für Präsentation und Diskussion, Fehlerprotokoll und Tracker für alle 30 Themen. Zum Ausdrucken.</p><span class="go">Öffnen →</span></a>
 <a class="doc-card" href="04_Sprechen_Modelltexte.html"><span class="doc-kicker">04 · Lesen und Üben</span><h3>Modelltexte &amp; Satzschablonen</h3><p>Alle 30 Themen als Lesetext: Modellvortrag bzw. Beispieldialog, Grammatik-Fokus und Schablonen – nur Deutsch.</p><span class="go">Öffnen →</span></a>
 </div>
 
 <h2 class="sec">Sprechen-Material</h2>
-<div class="big-open">
+<section class="big-open">
   <div>
     <span class="doc-kicker teal">Sprechen-Trainer</span>
     <h3>Alle 30 Themen zum Hören, Nachsprechen und Aufnehmen</h3>
     <p>30 Themen in 10 Kapiteln · 82 universelle Redemittel in 9 Blöcken · deutsche Stimme, langsames Tempo, Aufnahme zum Vergleich, „Gelernt“-Haken. Die Oberfläche ist deutsch; die russischen Übersetzungen sind standardmäßig ausgeblendet.</p>
   </div>
   <a class="btn primary" href="Material/Sprechen/Sprechen_Trainer.html" target="_blank" rel="noopener">Trainer öffnen →</a>
-</div>
+</section>
 
 <h2 class="sec">Materialien <span class="sub">öffnen sich in einem neuen Tab</span></h2>
 <div class="mat-grid">
@@ -202,9 +204,9 @@ h2.sec .sub{font-weight:500;color:var(--muted);font-size:.9rem;margin-left:8px}
 
 <h2 class="sec">Gut zu wissen</h2>
 <div class="info-grid">
-  <div class="info"><h4>Dateien öffnen</h4><p>Doppelklick auf eine HTML-Datei öffnet sie in Chrome, Edge oder Firefox. Keine Installation, kein Konto, kein Internet nötig. Markdown-Dateien gibt es in diesem Paket nicht.</p></div>
-  <div class="info"><h4>„Nur Deutsch“</h4><p>Die B2- und Video-Seiten enthalten russische Übersetzungen für das Selbststudium des Lernenden. Für den Unterricht in den Tabs Wörter, Text und Goethe-Prüfung auf „Nur Deutsch“ umstellen. Der Sprechen-Trainer ist bereits deutsch.</p></div>
-  <div class="info"><h4>Fortschritt</h4><p>Einstellungen und Lernstand werden nur im Browser gespeichert (pro Gerät). Für die Planung und Rückmeldung nutzen Sie den Bewertungsbogen.</p></div>
+<div class="info"><h4>Dateien öffnen</h4><p>Doppelklick auf eine HTML-Datei öffnet sie in Chrome, Edge oder Firefox. Keine Installation, kein Konto, kein Internet nötig. Markdown-Dateien gibt es in diesem Paket nicht.</p></div>
+<div class="info"><h4>„Nur Deutsch“</h4><p>Die B2- und Video-Seiten enthalten russische Übersetzungen für das Selbststudium des Lernenden. Für den Unterricht in den Tabs Wörter, Text und Goethe-Prüfung auf „Nur Deutsch“ umstellen. Der Sprechen-Trainer ist bereits deutsch.</p></div>
+<div class="info"><h4>Fortschritt</h4><p>Einstellungen und Lernstand werden nur im Browser gespeichert (pro Gerät). Für die Planung und Rückmeldung nutzen Sie den Bewertungsbogen.</p></div>
 </div>
 
 <p class="endnote">Lehrkräfte-Paket Deutsch B2 · Bitte den Ordner <b>Lehrer_DE</b> immer vollständig kopieren, damit alle Links funktionieren.</p>
