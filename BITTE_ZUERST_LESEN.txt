@@ -1,5 +1,5 @@
-Lehrkräfte-Paket Deutsch B2
-============================
+Materialpaket Deutsch B2 (für Unterricht und Selbstlernen)
+===========================================================
 
 1. Startseite im Browser öffnen:  00_Start.html  (oder index.html).
    Online über den Link oder offline per Doppelklick – ohne Installation.
