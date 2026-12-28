@@ -360,6 +360,8 @@ let slowMode = false;
 let queueToken = 0;
 let searchTerm = '';
 let showUniversal = false;
+let showTemplates = false;
+const collapsedTBlocks = new Set();
 const collapsedUBlocks = new Set();
 let lang = localStorage.getItem(KEY_LANG) || 'de';
 
@@ -393,6 +395,11 @@ const I18N = {
     universalTitle: 'Универсальные шаблоны для экзамена',
     universalPart: 'для любой темы',
     universalIntro: 'Готовые фразы для частей 1 и 2: подставляй свою тему/аргумент. Подходят к любой теме.',
+    templatesBtn: '📐 Шаблоны презентации',
+    templatesSub: 'Teil 1: вступление → вывод',
+    templatesTitle: 'Шаблоны по частям презентации (Teil 1)',
+    templatesPart: 'презентация',
+    templatesIntro: 'Готовые фразы по структуре презентации: для каждой части — варианты и пример использования. Подставьте свою тему.',
     expandAll: 'Развернуть все',
     collapseAll: 'Свернуть все',
     playBlock: 'Озвучить блок',
@@ -439,6 +446,11 @@ const I18N = {
     universalTitle: 'Universelle Redemittel für die Prüfung',
     universalPart: 'für jedes Thema',
     universalIntro: 'Fertige Formulierungen für Teil 1 und 2: einfach Thema/Argument einsetzen. Für jedes Thema geeignet.',
+    templatesBtn: '📐 Präsentations-Vorlagen',
+    templatesSub: 'Teil 1: Einstieg → Schluss',
+    templatesTitle: 'Vorlagen nach Teilen der Präsentation (Teil 1)',
+    templatesPart: 'Präsentation',
+    templatesIntro: 'Fertige Formulierungen nach Präsentationsstruktur: für jeden Teil Varianten und ein Anwendungsbeispiel. Setzen Sie Ihr Thema ein.',
     expandAll: 'Alle aufklappen',
     collapseAll: 'Alle zuklappen',
     playBlock: 'Block vorlesen',
@@ -561,6 +573,62 @@ const UNIVERSAL_BLOCKS = [
     {de:'Vielen Dank für das Gespräch!', ru:'Спасибо за разговор!'}
   ]}
 ];
+
+const TEMPLATE_BLOCKS = [
+  { id:'t-einstieg', title:'1. Begrüßung + Thema · Приветствие и тема', hint:'Начало презентации (Teil 1): поздороваться и назвать тему.', items:[
+    {de:'Guten Tag! Mein Name ist ... und ich möchte heute über das Thema „…“ sprechen.', ru:'Здравствуйте! Меня зовут ... и сегодня я хотел(а) бы поговорить на тему «…».', exDe:'Guten Tag! Mein Name ist Maria und ich möchte heute über das Thema „Work-Life-Balance“ sprechen.', exRu:'Здравствуйте! Меня зовут Мария, и сегодня я хотела бы поговорить на тему «баланс работы и жизни».'},
+    {de:'Ich freue mich, dass ich heute die Gelegenheit habe, über „…“ zu sprechen.', ru:'Я рад(а), что сегодня у меня есть возможность поговорить о «…».', exDe:'Ich freue mich, dass ich heute die Gelegenheit habe, über „Mehrsprachigkeit“ zu sprechen.', exRu:'Я рада, что сегодня у меня есть возможность поговорить о многоязычии.'},
+    {de:'In meiner Präsentation geht es um das Thema „…“.', ru:'В моей презентации речь пойдёт о теме «…».', exDe:'In meiner Präsentation geht es um das Thema „Online einkaufen“.', exRu:'В моей презентации речь пойдёт о теме «покупки онлайн».'},
+    {de:'Das Thema meiner Präsentation lautet: „…“.', ru:'Тема моей презентации: «…».', exDe:'Das Thema meiner Präsentation lautet: „Soll man gestohlene Kunstwerke zurückgeben?“', exRu:'Тема моей презентации: «Нужно ли возвращать украденные произведения искусства?».'}
+  ]},
+  { id:'t-wichtig', title:'2. Warum ist das Thema wichtig? · Почему тема важна', hint:'Объяснить актуальность и личную/общественную значимость.', items:[
+    {de:'Dieses Thema ist besonders aktuell, weil ...', ru:'Эта тема особенно актуальна, потому что ...', exDe:'Dieses Thema ist besonders aktuell, weil viele Menschen heute zwischen zwei Kulturen leben.', exRu:'Эта тема особенно актуальна, потому что многие люди сегодня живут между двумя культурами.'},
+    {de:'Das Thema betrifft viele Menschen, denn ...', ru:'Эта тема касается многих людей, так как ...', exDe:'Das Thema betrifft viele Menschen, denn fast jeder nutzt heutzutage das Internet zum Einkaufen.', exRu:'Эта тема касается многих людей, так как почти каждый сегодня пользуется интернетом для покупок.'},
+    {de:'Für mich persönlich ist dieses Thema wichtig, weil ...', ru:'Для меня лично эта тема важна, потому что ...', exDe:'Für mich persönlich ist dieses Thema wichtig, weil ich selbst im Ausland gearbeitet habe.', exRu:'Для меня лично эта тема важна, потому что я сам(а) работал(а) за границей.'},
+    {de:'In unserer Gesellschaft wird oft darüber diskutiert, ob/wie ...', ru:'В нашем обществе часто обсуждают, ... ли / как ...', exDe:'In unserer Gesellschaft wird oft darüber diskutiert, wie man Beruf und Familie besser verbinden kann.', exRu:'В нашем обществе часто обсуждают, как лучше совмещать работу и семью.'}
+  ]},
+  { id:'t-aspekt1', title:'3. Erster Aspekt · Первый аспект', hint:'Первый основной пункт (общество, факты, общая ситуация).', items:[
+    {de:'Ein wichtiger Aspekt ist, dass ...', ru:'Важный аспект состоит в том, что ...', exDe:'Ein wichtiger Aspekt ist, dass regelmäßiger Schlaf die Konzentration deutlich verbessert.', exRu:'Важный аспект состоит в том, что регулярный сон заметно улучшает концентрацию.'},
+    {de:'Zunächst möchte ich auf ... eingehen.', ru:'Сначала я хотел(а) бы остановиться на ...', exDe:'Zunächst möchte ich auf die Vorteile der Mehrsprachigkeit eingehen.', exRu:'Сначала я хотела бы остановиться на преимуществах многоязычия.'},
+    {de:'Erstens spielt ... eine große Rolle.', ru:'Во-первых, большую роль играет ...', exDe:'Erstens spielt die Unterstützung durch die Familie eine große Rolle.', exRu:'Во-первых, большую роль играет поддержка семьи.'},
+    {de:'Man sollte auch berücksichtigen, dass ...', ru:'Следует также учитывать, что ...', exDe:'Man sollte auch berücksichtigen, dass nicht jeder die gleichen Möglichkeiten hat.', exRu:'Следует также учитывать, что не у всех одинаковые возможности.'}
+  ]},
+  { id:'t-aspekt2', title:'4. Zweiter Aspekt / Beispiel · Второй аспект / пример', hint:'Второй пункт + пример или личный опыт.', items:[
+    {de:'Ein weiterer wichtiger Punkt ist ...', ru:'Ещё один важный пункт — ...', exDe:'Ein weiterer wichtiger Punkt ist der Einfluss von sozialen Medien auf junge Menschen.', exRu:'Ещё один важный пункт — влияние социальных сетей на молодых людей.'},
+    {de:'Ein gutes Beispiel dafür ist ...', ru:'Хороший пример этого — ...', exDe:'Ein gutes Beispiel dafür ist mein Freund, der dank seiner Sprachkenntnisse schnell eine Stelle gefunden hat.', exRu:'Хороший пример этого — мой друг, который благодаря знанию языков быстро нашёл работу.'},
+    {de:'Ich selbst habe die Erfahrung gemacht, dass ...', ru:'У меня самого/самой был опыт, что ...', exDe:'Ich selbst habe die Erfahrung gemacht, dass klare Absprachen Konflikte vermeiden können.', exRu:'У меня самого был опыт, что чёткие договорённости помогают избежать конфликтов.'},
+    {de:'Aus meiner eigenen Erfahrung kann ich sagen, dass ...', ru:'По своему опыту могу сказать, что ...', exDe:'Aus meiner eigenen Erfahrung kann ich sagen, dass kurze Pausen beim Lernen sehr hilfreich sind.', exRu:'По своему опыту могу сказать, что короткие перерывы во время учёбы очень полезны.'}
+  ]},
+  { id:'t-prokontra', title:'5. Pro und Kontra · За и против', hint:'Показать две стороны вопроса.', items:[
+    {de:'Einerseits ..., andererseits ...', ru:'С одной стороны ..., с другой стороны ...', exDe:'Einerseits ist Homeoffice sehr flexibel, andererseits kann man sich leicht isoliert fühlen.', exRu:'С одной стороны, удалённая работа очень гибкая, с другой стороны, можно легко почувствовать себя изолированным.'},
+    {de:'Auf der einen Seite ..., auf der anderen Seite ...', ru:'С одной стороны ..., с другой стороны ...', exDe:'Auf der einen Seite spart man Zeit, auf der anderen Seite fehlt der persönliche Kontakt.', exRu:'С одной стороны, экономишь время, с другой стороны, не хватает личного контакта.'},
+    {de:'Ein Vorteil ist, dass ..., ein Nachteil ist jedoch, dass ...', ru:'Преимущество в том, что ..., однако недостаток в том, что ...', exDe:'Ein Vorteil ist, dass man bequem von zu Hause bestellen kann, ein Nachteil ist jedoch, dass man die Ware nicht vorher prüfen kann.', exRu:'Преимущество в том, что можно удобно заказать из дома, однако недостаток в том, что товар нельзя заранее проверить.'},
+    {de:'Zwar ..., aber ...', ru:'Хотя ..., но ...', exDe:'Zwar ist das Leben in der Stadt spannend, aber es kann auch sehr stressig sein.', exRu:'Хотя жизнь в городе увлекательна, но она может быть и очень стрессовой.'}
+  ]},
+  { id:'t-fazit', title:'6. Fazit / eigene Meinung · Вывод / своё мнение', hint:'Подвести итог и чётко выразить свою позицию.', items:[
+    {de:'Zusammenfassend würde ich sagen, dass ...', ru:'Подводя итог, я бы сказал(а), что ...', exDe:'Zusammenfassend würde ich sagen, dass ein gutes Gleichgewicht zwischen Arbeit und Freizeit entscheidend ist.', exRu:'Подводя итог, я бы сказала, что хорошее равновесие между работой и свободным временем имеет решающее значение.'},
+    {de:'Alles in allem bin ich der Meinung, dass ...', ru:'В целом я считаю, что ...', exDe:'Alles in allem bin ich der Meinung, dass Mehrsprachigkeit mehr Chancen als Probleme bringt.', exRu:'В целом я считаю, что многоязычие даёт больше возможностей, чем проблем.'},
+    {de:'Meiner Meinung nach überwiegen die Vorteile, weil ...', ru:'По моему мнению, перевешивают преимущества, потому что ...', exDe:'Meiner Meinung nach überwiegen die Vorteile, weil man dadurch flexibler arbeiten kann.', exRu:'По моему мнению, перевешивают преимущества, потому что так можно работать более гибко.'},
+    {de:'Abschließend möchte ich betonen, dass ...', ru:'В заключение я хотел(а) бы подчеркнуть, что ...', exDe:'Abschließend möchte ich betonen, dass jeder selbst entscheiden muss, was für ihn am besten passt.', exRu:'В заключение я хотела бы подчеркнуть, что каждый должен сам решить, что ему подходит лучше всего.'}
+  ]},
+  { id:'t-abschluss', title:'7. Abschluss + Fragen · Завершение и вопросы', hint:'Закончить презентацию и передать слово.', items:[
+    {de:'Vielen Dank für Ihre Aufmerksamkeit!', ru:'Спасибо за ваше внимание!', exDe:'Vielen Dank für Ihre Aufmerksamkeit! Das war meine Präsentation.', exRu:'Спасибо за ваше внимание! Это была моя презентация.'},
+    {de:'Haben Sie noch Fragen?', ru:'У вас есть ещё вопросы?', exDe:'Vielen Dank fürs Zuhören. Haben Sie noch Fragen zu meinem Thema?', exRu:'Спасибо за внимание. Есть ли у вас ещё вопросы по моей теме?'},
+    {de:'Wenn Sie Fragen haben, beantworte ich sie gerne.', ru:'Если у вас есть вопросы, я с удовольствием на них отвечу.', exDe:'Das war alles von meiner Seite. Wenn Sie Fragen haben, beantworte ich sie gerne.', exRu:'Это всё с моей стороны. Если у вас есть вопросы, я с удовольствием на них отвечу.'},
+    {de:'Ich bin gespannt auf Ihre Meinung / Fragen.', ru:'Мне интересно ваше мнение / ваши вопросы.', exDe:'Ich bin gespannt auf Ihre Fragen und Ihre Meinung zu diesem Thema.', exRu:'Мне интересны ваши вопросы и ваше мнение по этой теме.'}
+  ]}
+];
+
+const TEMPLATE_I18N_DE = {
+  't-einstieg': { title:'1. Begrüßung + Thema', hint:'Beginn der Präsentation (Teil 1): begrüßen und Thema nennen.' },
+  't-wichtig': { title:'2. Warum ist das Thema wichtig?', hint:'Aktualität und persönliche/gesellschaftliche Bedeutung erklären.' },
+  't-aspekt1': { title:'3. Erster Aspekt', hint:'Erster Hauptpunkt (Gesellschaft, Fakten, allgemeine Situation).' },
+  't-aspekt2': { title:'4. Zweiter Aspekt / Beispiel', hint:'Zweiter Punkt plus Beispiel oder eigene Erfahrung.' },
+  't-prokontra': { title:'5. Pro und Kontra', hint:'Beide Seiten der Frage kurz zeigen.' },
+  't-fazit': { title:'6. Fazit / eigene Meinung', hint:'Ergebnis zusammenfassen und Position klar sagen.' },
+  't-abschluss': { title:'7. Abschluss + Fragen', hint:'Präsentation beenden und Wort übergeben.' }
+};
+
 const UNIVERSAL_I18N_DE = {
   meinung: { title: 'Meinung · Eigene Meinung äußern', hint: 'Wie man höflich seine Meinung äußert (Teil 1/2).' },
   zustimmung: { title: 'Zustimmung', hint: 'Wie man zustimmt und ein eigenes Argument ergänzt.' },
@@ -651,11 +719,16 @@ function renderTopics(){
   let html = '';
   const entries = Object.entries(chapters);
   const uTotal = UNIVERSAL_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const tTotal = TEMPLATE_BLOCKS.reduce((n,b)=>n+b.items.length,0);
   const uMatch = !searchTerm || 'универсальные шаблоны экзамен meinung zustimmung widerspruch beispiele struktur kompromiss schluss nachfragen konnektoren связки союзы мнение согласие несогласие выводы примеры аргументы компромисс вопросы реакция вступление итоги'.includes(searchTerm) || searchTerm.length < 2;
+  const tMatch = !searchTerm || 'презентация vorlagen шаблоны teil 1 begrüßung einleitung aspekt fazit abschluss beispiel pro kontra вступление вывод пример'.includes(searchTerm) || searchTerm.length < 2;
   if (uMatch) {
     html += '<div class="chapter universal"><button class="topic-btn' + (showUniversal ? ' active' : '') + '" id="btn-universal"><span class="row"><span>' + esc(t('universalBtn')) + '</span><span class="num">' + uTotal + '</span></span><span style="font-size:11px;color:var(--muted);font-weight:400">' + esc(t('universalSub')) + '</span></button></div>';
   }
-  if (!entries.length && !uMatch) html = '<div class="empty">' + esc(t('notFound')) + '</div>';
+  if (tMatch) {
+    html += '<div class="chapter universal"><button class="topic-btn' + (showTemplates ? ' active' : '') + '" id="btn-templates"><span class="row"><span>' + esc(t('templatesBtn')) + '</span><span class="num">' + tTotal + '</span></span><span style="font-size:11px;color:var(--muted);font-weight:400">' + esc(t('templatesSub')) + '</span></button></div>';
+  }
+  if (!entries.length && !uMatch && !tMatch) html = '<div class="empty">' + esc(t('notFound')) + '</div>';
   for (const [chapter, list] of entries){
     const isOpen = !!searchTerm || openChapters.has(chapter);
     const doneCount = list.reduce((n, [t, i]) => n + t.lines.reduce((m, _, j) => m + (learned.has(lineId(i, j)) ? 1 : 0), 0), 0);
@@ -681,7 +754,9 @@ function renderTopics(){
   $('#topics').innerHTML = html;
   document.querySelectorAll('.topic-btn[data-topic]').forEach(b => b.onclick = () => showTopic(+b.dataset.topic));
   const ub = $('#btn-universal');
-  if (ub) ub.onclick = () => { showUniversal = true; stopAll(); renderTopics(); renderTopic(); window.scrollTo({top:0,behavior:'smooth'}); };
+  if (ub) ub.onclick = () => { showUniversal = true; showTemplates = false; stopAll(); renderTopics(); renderTopic(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const tb = $('#btn-templates');
+  if (tb) tb.onclick = () => { showTemplates = true; showUniversal = false; stopAll(); renderTopics(); renderTopic(); window.scrollTo({top:0,behavior:'smooth'}); };
   document.querySelectorAll('[data-chapter-toggle]').forEach(b => b.onclick = () => {
     const name = b.getAttribute('data-chapter-toggle');
     const chapterEl = b.closest('.chapter');
@@ -701,9 +776,11 @@ function canRecord(){
 
 function renderTopic(){
   if (showUniversal) { renderUniversal(); return; }
+  if (showTemplates) { renderTemplates(); return; }
   const topic = TOPICS[current];
   if (!topic) return;
   $('#play-tpl').style.display = '';
+  $('#play-all').style.display = '';
   $('#t-title').textContent = topic.title;
   $('#t-part').textContent = topic.part || '';
   const done = topic.lines.reduce((n, _, j) => n + (learned.has(lineId(current, j)) ? 1 : 0), 0);
@@ -749,6 +826,7 @@ function renderUniversal(){
   $('#t-title').textContent = t('universalTitle');
   $('#t-part').textContent = t('universalPart');
   $('#play-tpl').style.display = 'none';
+  $('#play-all').style.display = 'none';
   const total = UNIVERSAL_BLOCKS.reduce((n,b)=>n+b.items.length,0);
   const done = UNIVERSAL_BLOCKS.reduce((n,b)=>n + b.items.reduce((m,_,j)=>m + (learned.has('u:'+b.id+':'+j)?1:0),0),0);
   $('#t-progress').textContent = t('learnedOf', done, total);
@@ -848,6 +926,115 @@ function bindUniversalLines(){
   });
 }
 
+function renderTemplates(){
+  $('#t-title').textContent = t('templatesTitle');
+  $('#t-part').textContent = t('templatesPart');
+  $('#play-tpl').style.display = 'none';
+  $('#play-all').style.display = 'none';
+  const total = TEMPLATE_BLOCKS.reduce((n,b)=>n+b.items.length,0);
+  const done = TEMPLATE_BLOCKS.reduce((n,b)=>n + b.items.reduce((m,_,j)=>m + (learned.has('tpl:'+b.id+':'+j)?1:0),0),0);
+  $('#t-progress').textContent = t('learnedOf', done, total);
+  let html = '<div class="u-toolbar"><div style="color:var(--muted);font-size:13px">' + esc(t('templatesIntro')) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="tpl-expand-all" class="ghost">' + esc(t('expandAll')) + '</button><button id="tpl-collapse-all" class="ghost">' + esc(t('collapseAll')) + '</button></div></div>';
+  TEMPLATE_BLOCKS.forEach(block => {
+    const isOpen = !collapsedTBlocks.has(block.id);
+    const bDone = block.items.reduce((m,_,j)=>m + (learned.has('tpl:'+block.id+':'+j)?1:0),0);
+    const tde = TEMPLATE_I18N_DE[block.id] || {};
+    const title = (lang === 'de' ? (tde.title || block.title) : block.title);
+    const hint = (lang === 'de' ? (tde.hint || block.hint) : block.hint);
+    html += '<div class="u-block' + (isOpen ? ' open' : '') + '" data-tb="' + esc(block.id) + '">';
+    html += '<div class="u-head">' +
+      '<button class="u-toggle" data-t-toggle="' + esc(block.id) + '">' +
+        '<span class="chev">▸</span>' +
+        '<div class="u-head-text"><div class="u-title">' + esc(title) + ' <span class="u-count">' + bDone + '/' + block.items.length + '</span></div>' +
+        '<div class="u-hint">' + esc(hint) + '</div></div>' +
+      '</button>' +
+      '<button class="u-play" data-play-tblock="' + esc(block.id) + '" title="' + esc(t('playBlock')) + '">🔊</button></div>';
+    html += '<div class="u-body">';
+    block.items.forEach((l, j) => {
+      const id = 'tpl:' + block.id + ':' + j;
+      const isLearned = learned.has(id);
+      const rec = recordings.has(id);
+      const ru = (l.ru || '').trim();
+      const exDe = (l.exDe || '').trim();
+      const exRu = (l.exRu || '').trim();
+      html += '<div class="line' + (isLearned ? ' learned' : '') + (ru ? '' : ' no-ru') + '" data-tline="' + esc(block.id) + '" data-line="' + j + '">' +
+        '<div class="spk"></div>' +
+        '<div class="txt">' + esc(l.de) +
+          '<div class="tr">' + (ru ? esc(ru) : '') + '</div>' +
+          (exDe ? '<div class="ex" style="margin-top:8px;padding:7px 9px;border-left:3px solid var(--accent,#3b82f6);background:rgba(59,130,246,.06);border-radius:6px;font-size:12.5px;color:var(--muted)"><div><span style="font-weight:700;color:var(--accent,#3b82f6)">' + esc(lang==='de'?'Beispiel:':'Пример:') + '</span> <span style="color:var(--text)">' + esc(exDe) + '</span></div>' + (exRu ? '<div class="tr" style="margin-top:4px">' + esc(exRu) + '</div>' : '') + '</div>' : '') +
+        '</div>' +
+        '<div class="btns">' +
+          '<button data-act="say" title="' + esc(t('say')) + '" aria-label="' + esc(t('say')) + '">🔊</button>' +
+          '<button data-act="slow" title="' + esc(t('slow')) + '" aria-label="' + esc(t('slow')) + '">🐢</button>' +
+          (canRecord() ? '<button data-act="rec" class="' + (rec ? 'on' : '') + '" title="' + esc(t('rec')) + '" aria-label="' + esc(t('rec')) + '">●</button>' +
+                         '<button data-act="play" title="' + esc(t('playRec')) + '" aria-label="' + esc(t('playRec')) + '"' + (rec ? '' : ' disabled') + '>▶</button>' : '') +
+          '<button data-act="ru" title="' + esc(t('translation')) + '" aria-label="RU">RU</button>' +
+          '<button data-act="learned" class="' + (isLearned ? 'on' : '') + '" title="' + esc(t('learned')) + '" aria-label="' + esc(t('learned')) + '">✓</button>' +
+        '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  $('#lines').innerHTML = html;
+  bindTemplateLines();
+}
+
+function bindTemplateLines(){
+  const expandAll = $('#tpl-expand-all');
+  const collapseAll = $('#tpl-collapse-all');
+  if (expandAll) expandAll.onclick = () => { collapsedTBlocks.clear(); renderTopic(); };
+  if (collapseAll) collapseAll.onclick = () => { TEMPLATE_BLOCKS.forEach(b=>collapsedTBlocks.add(b.id)); renderTopic(); };
+  document.querySelectorAll('[data-t-toggle]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.getAttribute('data-t-toggle');
+      if (collapsedTBlocks.has(id)) collapsedTBlocks.delete(id); else collapsedTBlocks.add(id);
+      renderTopic();
+    };
+  });
+  document.querySelectorAll('[data-play-tblock]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      stopAll();
+      const bid = btn.getAttribute('data-play-tblock');
+      const block = TEMPLATE_BLOCKS.find(b=>b.id===bid);
+      if(!block) return;
+      if (collapsedTBlocks.has(bid)) { collapsedTBlocks.delete(bid); renderTopic(); }
+      const token = ++queueToken;
+      const items = block.items.map((l,j)=>({ text:l.de, el: document.querySelector('.line[data-tline="'+bid+'"][data-line="'+j+'"]') }));
+      playSequence(items, token);
+    };
+  });
+  document.querySelectorAll('#lines .line[data-tline]').forEach(el => {
+    const bid = el.getAttribute('data-tline');
+    const j = +el.dataset.line;
+    const block = TEMPLATE_BLOCKS.find(b=>b.id===bid);
+    if(!block) return;
+    const line = block.items[j];
+    const id = 'tpl:' + bid + ':' + j;
+    el.querySelectorAll('button').forEach(b => {
+      const act = b.dataset.act;
+      b.onclick = async e => {
+        e.stopPropagation();
+        if (act === 'say' || act === 'slow'){
+          stopAll();
+          await speak(line.de, act === 'slow' ? 0.55 : null);
+        } else if (act === 'learned'){
+          if (learned.has(id)) learned.delete(id); else learned.add(id);
+          localStorage.setItem(KEY_LEARNED, JSON.stringify([...learned]));
+          renderTopic(); renderTopics();
+        } else if (act === 'ru'){
+          el.classList.toggle('show-ru');
+          b.classList.toggle('on', el.classList.contains('show-ru'));
+        } else if (act === 'rec'){
+          await recordLine(id, b);
+        } else if (act === 'play'){
+          playRecording(id);
+        }
+      };
+    });
+  });
+}
+
 function bindLines(topic){
   document.querySelectorAll('#lines .line').forEach(el => {
     const j = +el.dataset.line;
@@ -908,6 +1095,7 @@ async function recordLine(id, btn){
 function showTopic(i){
   stopAll();
   showUniversal = false;
+  showTemplates = false;
   current = i;
   renderTopics();
   renderTopic();
