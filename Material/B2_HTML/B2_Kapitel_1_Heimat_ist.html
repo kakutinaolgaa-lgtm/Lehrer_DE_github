@@ -4650,6 +4650,7 @@ let onlyFav = false;
 let hideLearned = false;
 const VOCAB_MODE_KEY = CONFIG.storagePrefix + '_vocab_mode';
 let vocabMode = localStorage.getItem(VOCAB_MODE_KEY) || 'both';
+const VOCAB_FRONT_KEY = CONFIG.storagePrefix + '_vocab_front';
 let vocabFront = localStorage.getItem(VOCAB_FRONT_KEY) || 'ru';
 let searchQuery = '';
 let speechRate = parseFloat(localStorage.getItem(CONFIG.storagePrefix + '_rate') || '1') || 1.0;
