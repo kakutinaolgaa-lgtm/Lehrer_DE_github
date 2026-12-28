@@ -5773,7 +5773,7 @@ function applyDeOnlyContent(root) {
     if (el.classList.contains('analysis-sec-translation') || /[А-Яа-яЁё]/.test(el.textContent)) el.style.display = 'none';
   });
 }
-function applyVocabMode(){ const c=document.getElementById('vocabContainer'); if(c){ c.classList.toggle('vmode-de', vocabMode==='de'); c.classList.toggle('vmode-ru', vocabMode==='ru'); c.classList.toggle('front-de', vocabFront==='de'); c.classList.toggle('front-ru', vocabFront!=='de'); } document.querySelectorAll('.vocab-mode-btn').forEach(btn=>btn.classList.toggle('active', btn.dataset.vmode===vocabMode)); const fb=document.getElementById('vocabFrontBtn'); if(fb){ fb.textContent = (vocabFront==='de' ? 'Vorderseite: DE' : 'Vorderseite: RU'); fb.classList.toggle('active', vocabFront==='de'); fb.title = (vocabFront==='de' ? 'Kartenvorderseite: Deutsch (klicken für Russisch)' : 'Kartenvorderseite: Russisch (klicken für Deutsch)'); } }
+function applyVocabMode(){ const c=document.getElementById('vocabContainer'); if(c){ c.classList.toggle('vmode-de', vocabMode==='de'); c.classList.toggle('vmode-ru', vocabMode==='ru'); c.classList.toggle('front-de', vocabFront==='de'); c.classList.toggle('front-ru', vocabFront!=='de'); } document.querySelectorAll('.vocab-mode-btn').forEach(btn=>btn.classList.toggle('active', btn.dataset.vmode===vocabMode)); const fb=document.getElementById('vocabFrontBtn'); if(fb){ const showFront = vocabMode==='both'; fb.style.display = showFront ? '' : 'none'; fb.textContent = (vocabFront==='de' ? 'Vorderseite: DE' : 'Vorderseite: RU'); fb.classList.toggle('active', vocabFront==='de'); fb.title = (vocabFront==='de' ? 'Kartenvorderseite: Deutsch (klicken für Russisch)' : 'Kartenvorderseite: Russisch (klicken für Deutsch)'); } }
 function renderVocab() {
   applyVocabMode();
   vocabContainer.innerHTML = '';
@@ -5813,10 +5813,10 @@ function renderVocab() {
       const checkBtn = document.createElement('button'); checkBtn.className = 'icon-btn check' + (isLearned ? ' active' : ''); checkBtn.title = isLearned ? t('learnedRemove') : t('learnedAdd'); checkBtn.textContent = '✓';
       checkBtn.onclick = e => { e.stopPropagation(); if (learnedSet.has(item.de)) learnedSet.delete(item.de); else learnedSet.add(item.de); saveState(); updateStats(); renderVocab(); };
       actions.appendChild(favBtn); actions.appendChild(checkBtn); header.appendChild(frontEl); header.appendChild(actions); card.appendChild(header);
-      const showContent = isOpen || vocabMode === 'de' || vocabMode === 'ru';
+      const showContent = (vocabMode === 'both') ? isOpen : (vocabMode === 'de');
       if (!showContent) {
-        const revealHint = document.createElement('span'); revealHint.className = 'reveal-hint'; revealHint.textContent = t('revealHint');
-        revealHint.onclick = e => { e.stopPropagation(); openSet.add(item.de); renderVocab(); }; card.appendChild(revealHint);
+        if (vocabMode !== 'ru') { const revealHint = document.createElement('span'); revealHint.className = 'reveal-hint'; revealHint.textContent = t('revealHint');
+        revealHint.onclick = e => { e.stopPropagation(); openSet.add(item.de); renderVocab(); }; card.appendChild(revealHint); }
       } else {
         const deContent = document.createElement('div'); deContent.className = 'de-content';
         if (frontIsDe) {
